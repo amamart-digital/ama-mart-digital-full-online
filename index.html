@@ -1,0 +1,1288 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMA MART Digital — FULL ONLINE BUILD 003</title>
+<style>
+:root{--g:#126b4e;--dark:#103f32;--mint:#eaf5ef;--bg:#f3f6f4;--line:#e1e9e4;--muted:#718078;--red:#a63b3b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203029;font:14px Arial}.app{display:flex;min-height:100vh}.side{width:230px;background:linear-gradient(160deg,#075b49 0%,#13866c 48%,#35a6a0 100%);color:white;padding:16px 12px;flex-shrink:0;position:relative;overflow:hidden}.side:after{content:"";position:absolute;left:-75px;bottom:-105px;width:300px;height:230px;border:24px solid #c5f4d51c;border-radius:50%;transform:rotate(-18deg);pointer-events:none}.side>*{position:relative;z-index:1}.brand{font-size:21px;font-weight:bold;padding:8px;border-bottom:1px solid #ffffff30;margin-bottom:14px}.brand small{display:block;font-size:10px;color:#b8d7c8;margin-top:4px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#eaf5ef;margin:3px 0;padding:11px;border-radius:8px;border:0}.nav button.active,.nav button:hover{background:#ffffff20}.main{flex:1;min-width:0}.top{height:60px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:2}.content{padding:22px;max-width:1450px;margin:auto}.head{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}.head h1{font-size:23px;margin:0 0 5px}.muted,.label{color:var(--muted)}.label{font-size:12px}.grid{display:grid;gap:13px}.cards{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.metric{font-size:22px;font-weight:bold;margin:8px 0}.panel h3{margin:0 0 13px}.field label{display:block;font-size:12px;font-weight:bold;color:#5f7067;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid #d9e3dd;border-radius:10px;background:#fff;color:#203029;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus,.field select:focus,.field textarea:focus{border-color:#279b68;box-shadow:0 0 0 3px rgba(39,155,104,.12)}.field textarea{min-height:104px;resize:vertical;line-height:1.5}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:8px;padding:10px 13px;background:var(--g);color:white;font-weight:bold;cursor:pointer}.secondary{background:#eaf1ed;color:var(--g)}.danger{background:#fff0f0;color:var(--red)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f7faf8;color:#64756c}.num{text-align:right}.notice{padding:11px;background:#fff7e7;border:1px solid #f0dfb7;border-radius:9px;color:#785b20;font-size:12px;margin-bottom:12px}.ok{padding:10px;background:#eaf7ef;color:#176b46;border-radius:8px;margin-top:10px}.empty{text-align:center;padding:20px;color:var(--muted)}.bar{height:9px;background:#edf2ef;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#269b78}.pill{display:inline-block;padding:4px 8px;background:var(--mint);color:var(--g);border-radius:20px;font-size:11px}.hidden{display:none}.small{font-size:11px}.metric.green{color:var(--g)}.statrow{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}.check{display:flex;gap:8px;align-items:center;margin:9px 0}.check input{width:auto}.right{text-align:right}
+@media(max-width:900px){.side{width:190px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.app{display:block}.side{width:100%;padding:9px}.brand{padding:4px 8px;margin:0 0 8px}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;width:auto;padding:9px}.top{height:50px;padding:0 12px}.content{padding:12px}.head h1{font-size:20px}.form{grid-template-columns:1fr}.cards,.three{grid-template-columns:repeat(2,1fr)}.card{padding:11px}.metric{font-size:18px}}
+@media print{.side,.top,.no-print,.preview-toolbar{display:none!important}.content{padding:0}.panel,.card{break-inside:avoid}}
+
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
+.service-tile{background:#fff;border:1px solid #dce8e2;border-radius:13px;padding:18px 12px;min-height:112px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#174b37;cursor:pointer;box-shadow:0 2px 7px rgba(20,60,40,.05);transition:.15s}
+.service-tile:hover{border-color:#21966a;box-shadow:0 5px 15px rgba(20,90,60,.12);transform:translateY(-1px)}
+.service-tile .svc-icon{font-size:26px;line-height:1.2}.service-tile strong{font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,25,20,.58);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}.tx-modal{background:#f7faf8;border-radius:15px;width:min(900px,100%);max-height:92vh;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.25);padding:20px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h2{font-size:18px;margin:0}.modal-close{background:#e8efeb;color:#244b39;padding:8px 12px}
+@media(max-width:600px){.modal-backdrop{padding:7px}.tx-modal{padding:13px;max-height:96vh}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.service-tile{padding:13px 7px;min-height:100px}}
+
+.category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 20px}
+.category-tab{background:#fff;border:1px solid #dce8e2;color:#557064;border-radius:24px;padding:12px 8px;font-weight:600;cursor:pointer}
+.category-tab.active{background:#279b68;border-color:#279b68;color:#fff;box-shadow:0 3px 10px rgba(39,155,104,.2)}
+.service-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.service-tile{background:#f6faf8;border:1px solid #eef3f0;min-height:140px;border-radius:15px;padding:15px 10px}
+.service-tile .svc-icon{width:58px;height:58px;border-radius:15px;background:#239b67;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700}
+.service-tile strong{font-size:13px;line-height:1.35}
+@media(max-width:650px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V3.6: penyempurnaan tampilan layanan dan kolom alamat */
+.service-tile.wallet-tile .svc-icon{width:76px;height:58px;min-width:76px;border-radius:13px;background:#fff;border:1px solid #edf1ee;box-shadow:0 2px 7px rgba(20,60,40,.07);gap:3px;flex-direction:row;padding:6px}
+.service-tile.wallet-tile .svc-icon .wallet-word{font-size:16px;line-height:1;font-weight:800;letter-spacing:-.5px}
+.dana-word{color:#1689e8}.shopee-word{color:#e87524;font-size:11px!important;letter-spacing:-.35px!important}.ovo-word{color:#4b267e;font-size:20px!important;letter-spacing:1px!important}.gopay-word{color:#0879c9;font-size:18px!important}.linkaja-word{color:#d52b35;font-size:13px!important}
+.shopee-bag{width:18px;height:18px;border-radius:4px;background:#ee7b24;color:white;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.link-mark{width:18px;height:18px;border-radius:50%;background:#d52b35;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.address-field{grid-column:1/-1;padding:14px;border:1px solid #dcebe2;border-radius:13px;background:linear-gradient(135deg,#f7fbf8,#eef7f1)}
+.address-field label{font-size:13px!important;color:#245b42!important;display:flex!important;align-items:center;gap:8px}
+.address-field textarea{min-height:112px;border-color:#cbded2;border-radius:11px;background:#fff;padding:13px 14px}
+.required-tag{font-size:10px;font-weight:700;color:#a34b32;background:#fff0e9;border-radius:20px;padding:4px 8px}
+.field-hint{font-size:11px;color:#718078;margin-top:7px;line-height:1.4}
+@media(max-width:650px){.service-tile.wallet-tile .svc-icon{width:72px;min-width:72px}}
+
+/* V3.7: form khusus pembayaran PLN */
+#plnKindWrap select{font-weight:650;border-color:#b9d9c7;background:#f8fcf9}
+/* V3.8: form khusus Virtual Account, BPJS, dan Multifinance */\n#vaBank,#vaNumber,#vaOwner,#bpjsNumber,#bpjsOwner,#mfContract,#mfOwner{border-radius:10px}\n.tx-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-top:13px}.tx-actions .check{margin:0;white-space:nowrap}.tx-action-buttons{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.tx-action-buttons button:first-child{min-width:105px}.receipt-check input{accent-color:var(--g)}@media(max-width:480px){.tx-actions{justify-content:space-between;align-items:flex-end}.tx-action-buttons{width:100%;justify-content:flex-end}.tx-actions .receipt-check{margin-right:auto}}
+
+/* Dashboard AMA MART: warna cerah dan identitas brand */
+.dash-welcome{position:relative;overflow:hidden;border-radius:16px;padding:22px 24px;margin-bottom:14px;color:#fff;background:linear-gradient(115deg,#075b49 0%,#13866c 48%,#35a6a0 100%);box-shadow:0 8px 22px #0b604022;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dash-welcome:after{content:"";position:absolute;width:210px;height:210px;border:28px solid #ffffff18;border-radius:50%;right:9%;top:-115px}
+.dash-welcome-main{position:relative;z-index:1}.dash-greeting{font-size:23px;font-weight:800;margin:0 0 7px}.dash-motivation{font-size:13px;line-height:1.5;color:#e5fff5;margin:0;max-width:600px}.dash-clock{font-size:12px;color:#d5fff0;margin-top:10px}
+.dash-brandmark{position:relative;z-index:1;width:78px;height:78px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;padding:7px;box-shadow:0 5px 18px #003d3233;flex-shrink:0}.dash-brandmark img{max-width:100%;max-height:100%;object-fit:contain}.dash-brand-fallback{font-weight:900;color:#08765c;font-size:18px;text-align:center;line-height:1.05}
+.dash-cards .card{border:0;color:#fff;box-shadow:0 5px 16px #183d3012;min-height:112px}.dash-cards .card:nth-child(1){background:linear-gradient(135deg,#3778d5,#55a5f0)}.dash-cards .card:nth-child(2){background:linear-gradient(135deg,#d88927,#f2b94b)}.dash-cards .card:nth-child(3){background:linear-gradient(135deg,#169b78,#42c69a)}.dash-cards .card:nth-child(4){background:linear-gradient(135deg,#7957c8,#a58be8)}.dash-cards .label,.dash-cards .small{color:#ffffffdf}.dash-cards .metric,.dash-cards .metric.green{color:#fff}
+.dash-panels .panel{border-top:3px solid #51b99b}.dash-panels .panel:nth-child(2){border-top-color:#e6aa45}.dash-panels .panel:nth-child(3){border-top-color:#6f9be5}.dash-panels .panel:nth-child(4){border-top-color:#9b7ad8}
+@media(max-width:650px){.dash-welcome{padding:18px}.dash-greeting{font-size:19px}.dash-brandmark{width:62px;height:62px}}
+
+
+.side-brand-logo{display:flex;align-items:center;justify-content:center;min-height:86px;margin:0 4px 12px;padding:10px;background:#fff;border-radius:13px;overflow:hidden}
+.side-brand-logo img{display:block;max-width:100%;max-height:76px;object-fit:contain}
+.side-brand-fallback{font-size:19px;font-weight:900;line-height:1.05;text-align:center;color:#08765c}
+.side .brand{border-bottom:0;margin-bottom:2px;padding:6px 8px;text-align:center}
+
+
+.side-brand-logo{min-height:78px;height:78px;margin:0 4px 8px;padding:2px;border-radius:12px;overflow:hidden;background:transparent!important}
+.side-brand-logo img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
+.side .brand{display:block!important;font-size:10px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:1.2px!important;text-align:center!important;white-space:nowrap!important;padding:4px 2px 12px!important;margin:0 4px 5px!important;color:#b9e8d7!important;border:0!important}
+
+
+
+
+.side{position:relative!important;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#58bd45 0%,#269b4b 25%,#087744 60%,#03452e 100%)!important}.side::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMzAiIGhlaWdodD0iNzQwIiB2aWV3Qm94PSIwIDAgMjMwIDc0MCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0YzY0YSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0tMzAgNSBDMzAgNSA1NSA0MCAyMiA3NSBDLTUgMTA1IDggMTM1IDQ4IDE1MCBDODIgMTY0IDc4IDE5NSA0OCAyMjAgTS01IDAgUTI4IDI4IDggNjAgTTIwIDI1IFE1NSAyMCA2NSA1MiBNMCAxMDAgUTM1IDc4IDU4IDExMiBNMTggMTQ1IFE0OCAxMzAgNzIgMTU4Ii8+CjxwYXRoIGQ9Ik04IDE4IFEzNSAwIDYwIDE4IFEzOCA0MCA4IDE4WiBNMzQgNTUgUTYwIDM1IDgyIDU4IFE1OCA3OCAzNCA1NVogTTEyIDExOCBRMzggOTUgNjQgMTIwIFEzOCAxNDAgMTIgMTE4WiBNLTUgMTgyIFEyNSAxNTggNDggMTg1IFEyMCAyMDcgLTUgMTgyWiIvPgo8cGF0aCBkPSJNLTI1IDIzMCBRMjAgMTkwIDY1IDIyNSBROTUgMjU1IDYwIDI4NSBNNDAgMCBRODAgMzAgNTggNjUiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMwIDc0MCkgcm90YXRlKDE4MCkiPgo8cGF0aCBkPSJNLTMwIDUgQzMwIDUgNTUgNDAgMjIgNzUgQy01IDEwNSA4IDEzNSA0OCAxNTAgQzgyIDE2NCA3OCAxOTUgNDggMjIwIE0tNSAwIFEyOCAyOCA4IDYwIE0yMCAyNSBRNTUgMjAgNjUgNTIgTTAgMTAwIFEzNSA3OCA1OCAxMTIgTTE4IDE0NSBRNDggMTMwIDcyIDE1OCIvPgo8cGF0aCBkPSJNOCAxOCBRMzUgMCA2MCAxOCBRMzggNDAgOCAxOFogTTM0IDU1IFE2MCAzNSA4MiA1OCBRNTggNzggMzQgNTVaIE0xMiAxMTggUTM4IDk1IDY0IDEyMCBRMzggMTQwIDEyIDExOFogTS01IDE4MiBRMjUgMTU4IDQ4IDE4NSBRMjAgMjA3IC01IDE4MloiLz4KPC9nPgo8L2c+CjxnIGZpbGw9IiNmNGM2NGEiPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MyA5NCkiPjxlbGxpcHNlIHJ4PSI4IiByeT0iMjMiIGN5PSItMjEiLz48ZWxsaXBzZSByeD0iOCIgcnk9IjIzIiBjeT0iLTIxIiB0cmFuc2Zvcm09InJvdGF0ZSg2MCkiLz48ZWxsaXBzZSByeD0iOCIgcnk9IjIzIiBjeT0iLTIxIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+PGVsbGlwc2Ugcng9IjgiIHJ5PSIyMyIgY3k9Ii0yMSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPjxlbGxpcHNlIHJ4PSI4IiByeT0iMjMiIGN5PSItMjEiIHRyYW5zZm9ybT0icm90YXRlKDI0MCkiLz48ZWxsaXBzZSByeD0iOCIgcnk9IjIzIiBjeT0iLTIxIiB0cmFuc2Zvcm09InJvdGF0ZSgzMDApIi8+PGNpcmNsZSByPSI4IiBmaWxsPSIjMDg3NjRiIiBzdHJva2U9IiNmNGM2NGEiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg1IDY0OCkiPjxlbGxpcHNlIHJ4PSI5IiByeT0iMjciIGN5PSItMjQiLz48ZWxsaXBzZSByeD0iOSIgcnk9IjI3IiBjeT0iLTI0IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSkiLz48ZWxsaXBzZSByeD0iOSIgcnk9IjI3IiBjeT0iLTI0IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz48ZWxsaXBzZSByeD0iOSIgcnk9IjI3IiBjeT0iLTI0IiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUpIi8+PGVsbGlwc2Ugcng9IjkiIHJ5PSIyNyIgY3k9Ii0yNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPjxlbGxpcHNlIHJ4PSI5IiByeT0iMjciIGN5PSItMjQiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiLz48ZWxsaXBzZSByeD0iOSIgcnk9IjI3IiBjeT0iLTI0IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIi8+PGVsbGlwc2Ugcng9IjkiIHJ5PSIyNyIgY3k9Ii0yNCIgdHJhbnNmb3JtPSJyb3RhdGUoMzE1KSIvPjxjaXJjbGUgcj0iMTAiIGZpbGw9IiMwODc2NGIiIHN0cm9rZT0iI2Y0YzY0YSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPgo8L2c+PC9zdmc+");background-size:100% 100%;background-repeat:no-repeat;background-position:center center;opacity:1;filter:drop-shadow(0 0 1px rgba(244,198,74,.22))}.side::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.07),transparent 38%,rgba(0,0,0,.08))}.side>*{position:relative;z-index:1}
+
+/* FIX60: akses login diringkas agar dashboard lebih lapang */
+.cloud-access{margin:12px 24px 0;border:1px solid #d7e7de;border-radius:12px;background:#fff;overflow:hidden}
+.cloud-access>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#126b4e;font-weight:700}
+.cloud-access>summary::-webkit-details-marker{display:none}
+.cloud-access>summary:after{content:'＋';font-size:18px;color:#126b4e}
+.cloud-access[open]>summary:after{content:'−'}
+.cloud-summary-hint{font-size:12px;font-weight:400;color:#718078}
+.cloud-access #cloudPhase1{margin:0 12px 12px!important}
+@media(max-width:700px){.cloud-access{margin:10px 12px 0}.cloud-access>summary{align-items:flex-start;flex-direction:column}.cloud-summary-hint{font-size:11px}}
+
+/* FIX61: tombol koneksi ringkas di tengah header */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.top>#title{justify-self:start;min-width:0}
+.top-version{justify-self:end;white-space:nowrap}
+.top .cloud-access{position:relative;justify-self:center;width:auto;max-width:100%;margin:0;border:0;background:transparent;overflow:visible;z-index:5}
+.top .cloud-access>summary{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:8px 13px;border:1px solid #cfe3d8;border-radius:9px;background:#f8fcf9;color:#126b4e;font-size:12px;line-height:1.2;box-shadow:0 1px 3px rgba(15,70,45,.05)}
+.top .cloud-access>summary:after{font-size:14px;margin-left:2px}
+.top .cloud-summary-hint{font-size:11px}
+.top .cloud-access #cloudPhase1{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 270px));margin:0!important;padding:15px;box-shadow:0 12px 32px rgba(20,55,40,.18);z-index:20}
+@media(max-width:900px){.top{gap:8px;padding:0 14px}.top .cloud-access>summary{padding:8px 9px}.top .cloud-summary-hint{display:none}.top .cloud-access #cloudPhase1{width:min(560px,calc(100vw - 220px))}}
+@media(max-width:620px){.top{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;height:auto;min-height:54px;padding:7px 10px}.top>#title{font-size:13px}.top .cloud-access{grid-column:2;grid-row:1}.top-version{display:none}.top .cloud-access>summary{font-size:0;padding:8px 10px;gap:0}.top .cloud-access>summary .cloud-summary-title{font-size:11px}.top .cloud-access>summary:after{font-size:13px}.top .cloud-access #cloudPhase1{position:fixed;top:58px;left:auto;right:10px;transform:none;width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 75px);overflow:auto}.top .cloud-access #cloudPhase1>div:nth-child(2){display:grid!important;grid-template-columns:1fr}.top .cloud-access #cloudPhase1 input{min-width:0!important;width:100%}}
+.receipt-auto-note{font-size:12px;color:#167653;font-weight:600;align-self:center}
+</style>
+<style id="ama-fix51-visible-ui">
+/* Sidebar memakai gradasi hijau yang senada dengan banner sambutan */
+.side{
+  background:linear-gradient(155deg,#087b58 0%,#11966d 48%,#25a982 100%)!important;
+  background-image:linear-gradient(155deg,#087b58 0%,#11966d 48%,#25a982 100%)!important;
+}
+.side::before,.side::after{background-image:none!important;opacity:0!important}
+
+/* Kartu layanan: enam palet warna berbeda, konsisten untuk semua kategori */
+.service-tile.service-color-0{background:linear-gradient(145deg,#e7f1ff,#f8fbff)!important;border:1px solid #b8d3fa!important;color:#174b83!important}
+.service-tile.service-color-0 .svc-icon{background:linear-gradient(145deg,#246fc2,#4599e6)!important;color:#fff!important}
+.service-tile.service-color-1{background:linear-gradient(145deg,#fff0df,#fffaf4)!important;border:1px solid #f6c99c!important;color:#874711!important}
+.service-tile.service-color-1 .svc-icon{background:linear-gradient(145deg,#d97820,#f0a342)!important;color:#fff!important}
+.service-tile.service-color-2{background:linear-gradient(145deg,#e8f8ed,#f8fff9)!important;border:1px solid #b8e3c6!important;color:#17613a!important}
+.service-tile.service-color-2 .svc-icon{background:linear-gradient(145deg,#16834e,#39ad72)!important;color:#fff!important}
+.service-tile.service-color-3{background:linear-gradient(145deg,#f1eaff,#fcfaff)!important;border:1px solid #d5c4f4!important;color:#57358b!important}
+.service-tile.service-color-3 .svc-icon{background:linear-gradient(145deg,#7650b8,#9b78dc)!important;color:#fff!important}
+.service-tile.service-color-4{background:linear-gradient(145deg,#ffedf0,#fff9fa)!important;border:1px solid #f4c1cb!important;color:#913b50!important}
+.service-tile.service-color-4 .svc-icon{background:linear-gradient(145deg,#c94c69,#e77b93)!important;color:#fff!important}
+.service-tile.service-color-5{background:linear-gradient(145deg,#e5f7fa,#f8feff)!important;border:1px solid #b5e1e8!important;color:#17616a!important}
+.service-tile.service-color-5 .svc-icon{background:linear-gradient(145deg,#168897,#43b4c2)!important;color:#fff!important}
+.service-tile{transition:transform .18s ease,box-shadow .18s ease!important}
+.service-tile:hover{transform:translateY(-3px)!important;box-shadow:0 8px 18px rgba(25,65,55,.14)!important}
+.category-tab:nth-child(1){background:#e7f1ff!important;border-color:#b8d3fa!important;color:#205f9e!important}
+.category-tab:nth-child(2){background:#fff0df!important;border-color:#f6c99c!important;color:#92551a!important}
+.category-tab:nth-child(3){background:#f1eaff!important;border-color:#d5c4f4!important;color:#6542a0!important}
+.category-tab:nth-child(4){background:#e5f7fa!important;border-color:#b5e1e8!important;color:#176b75!important}
+.category-tab:nth-child(1).active{background:linear-gradient(120deg,#246fc2,#4599e6)!important;color:#fff!important}
+.category-tab:nth-child(2).active{background:linear-gradient(120deg,#d97820,#f0a342)!important;color:#fff!important}
+.category-tab:nth-child(3).active{background:linear-gradient(120deg,#7650b8,#9b78dc)!important;color:#fff!important}
+.category-tab:nth-child(4).active{background:linear-gradient(120deg,#168897,#43b4c2)!important;color:#fff!important}
+</style>
+
+<style id="ama-fix63-detail-alignment">
+.tx-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:16px}.tx-detail-item{display:grid;grid-template-columns:minmax(105px,145px) 12px minmax(0,1fr);align-items:start;gap:5px;padding:7px 9px;background:#fff;border:1px solid #e3ebe6;border-radius:8px;min-width:0}.tx-detail-item span{color:#66766e;font-weight:600}.tx-detail-item span:after{content:none!important;display:none!important}.tx-detail-item b{font-weight:700;overflow-wrap:anywhere}.tx-modal{width:min(760px,100%)}#internalModal{z-index:1002}.source-balance-panel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:10px 12px;background:#edf6f0;border:1px solid #d5e8dc;border-radius:10px}.source-balance-caption{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:#65766c;margin-bottom:3px}.source-balance-panel strong{display:block;color:#126b4e;font-size:15px}.source-transfer-btn{white-space:nowrap;padding:9px 11px}@media(max-width:480px){.source-balance-panel{align-items:flex-start;flex-direction:column}.source-transfer-btn{width:100%}}.tx-process-check{display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border-radius:9px;background:#eaf5ef;color:#176b46;font-weight:700}.tx-process-check input{width:17px;height:17px;accent-color:#126b4e}
+@media(max-width:650px){.tx-detail-grid{grid-template-columns:1fr}.tx-detail-item{grid-template-columns:115px 12px minmax(0,1fr)}}
+</style>
+
+<style id="ama-customer-transfer-history-style">
+.ama-history-backdrop{position:fixed;inset:0;background:rgba(15,35,26,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:10050}.ama-history-backdrop.show{display:flex}.ama-history-dialog{width:min(620px,100%);max-height:min(78vh,720px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.25);padding:18px}.ama-history-title{font-size:18px;font-weight:800;color:#185b40;margin:0 0 5px}.ama-history-sub{font-size:13px;color:#65756c;margin-bottom:14px}.ama-history-list{display:grid;gap:9px}.ama-history-choice{width:100%;text-align:left;border:1px solid #d8e7dd;border-radius:11px;background:#f8fcf9;padding:12px;color:#20352a;cursor:pointer}.ama-history-choice:hover{border-color:#279466;background:#eff9f2}.ama-history-bank{font-weight:800;color:#176b49}.ama-history-account{font-size:16px;font-weight:750;margin-top:4px}.ama-history-owner{font-size:13px;color:#53665b;margin-top:3px}.ama-history-actions{display:flex;justify-content:flex-end;margin-top:14px}.ama-history-empty{padding:16px;border:1px dashed #cbd9d0;border-radius:10px;color:#65756c;font-size:14px}
+</style>
+</head><body><div class="app"><aside class="side"><div class="side-brand-logo" id="sidebarBrandLogo"><div class="side-brand-fallback">AMA MART</div></div><div class="brand">AMA MART DIGITAL · V3.11</div><nav class="nav" id="nav"><button class="active" data-p="dashboard">▦ Dashboard</button><button data-p="digital">⇄ Transaksi Digital</button><button data-p="balances">🏦 Saldo Bank & Kas</button><button data-p="customers">👥 Database Pelanggan</button><button data-p="tariffs">💳 Database Tarif Admin Luar</button><button data-p="recipients">📇 Bank & Penerima</button><button data-p="reports">▥ Laporan</button><button data-p="settings">⚙ Pengaturan</button></nav></aside><main class="main"><header class="top"><b id="title">Dashboard AMA MART Digital</b><details id="cloudAccess" class="cloud-access"><summary><span class="cloud-summary-title">Akun & Koneksi Database</span><span class="cloud-summary-hint">Login Owner · Status sinkronisasi</span></summary><section id="cloudPhase1" class="panel" style="border:1px solid #b9ddca;background:#f8fcf9"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><b style="color:#126b4e">Koneksi Database AMA MART Digital</b><div class="notice" style="margin:10px 0;background:#eef7ff;border-color:#c8dff5;color:#245579"><b>MODE FULL ONLINE</b> · Transaksi hanya diproses langsung oleh Supabase. Jika internet terputus, penyimpanan transaksi tidak tersedia dan tidak ada antrean offline.</div><div id="cloudP1Status" class="small muted" style="margin-top:5px">Menyiapkan koneksi aman…</div></div><span id="cloudP1Role" class="pill">Belum login</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><input id="cloudP1Email" type="email" autocomplete="username" placeholder="Email Owner" style="padding:10px;border:1px solid #d9e3dd;border-radius:8px;min-width:190px"><input id="cloudP1Password" type="password" autocomplete="current-password" placeholder="Password Owner" style="padding:10px;border:1px solid #d9e3dd;border-radius:8px;min-width:190px"><button id="cloudP1Login" type="button">Login & Muat Data</button><button id="cloudP1Logout" type="button" class="secondary" style="display:none">Keluar</button></div><div id="cloudP1Summary" class="small muted" style="margin-top:10px">Tahap 1 hanya membaca profil, toko, rekening, saldo, dan daftar data. Tidak mengubah database maupun saldo lokal.</div></section></details><span class="muted top-version">AMA MART Digital · V3.11 FULL ONLINE BUILD003</span></header><div class="content" id="view"></div></main></div>
+<script>
+const KEY='ama_mart_digital_v3';const isoDate=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};const today=()=>isoDate(new Date());const displayDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3])).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):String(s||'')};const receiptDate=s=>String(s||'').split('-').reverse().join('-');const reportDateDisplay=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};const setReportDateInput=v=>{const m=String(v||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!m){alert('Format tanggal harus DD/MM/YYYY, contoh 09/11/2026.');reports();return}const dd=Number(m[1]),mm=Number(m[2]),yy=Number(m[3]),d=new Date(yy,mm-1,dd);if(d.getFullYear()!==yy||d.getMonth()!==mm-1||d.getDate()!==dd){alert('Tanggal tidak valid.');reports();return}window.reportDate=`${yy}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;reports()};const setReportDateISO=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return;window.reportDate=v;reports()};
+window.amaReportCalendarMonth=window.amaReportCalendarMonth||'';
+const reportCalendarHTML=()=>{const base=window.amaReportCalendarMonth||window.reportDate||today();const [yy,mm]=base.split('-').map(Number);const first=new Date(yy,mm-1,1);const offset=(first.getDay()+6)%7;const days=new Date(yy,mm,0).getDate();const selected=window.reportDate||today();let cells='';for(let i=0;i<offset;i++)cells+='<span></span>';for(let day=1;day<=days;day++){const iso=`${yy}-${String(mm).padStart(2,'0')}-${String(day).padStart(2,'0')}`;cells+=`<button type="button" class="secondary" style="padding:8px 0;${iso===selected?'background:#087f5b;color:white;font-weight:700;':''}" onclick="chooseReportCalendarDate('${iso}')">${day}</button>`}return `<div class="panel" style="margin-top:8px;max-width:340px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><button type="button" class="secondary" onclick="shiftReportCalendar(-1)">‹</button><b>${first.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><button type="button" class="secondary" onclick="shiftReportCalendar(1)">›</button></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:9px;font-size:12px;color:#64748b"><b>Sen</b><b>Sel</b><b>Rab</b><b>Kam</b><b>Jum</b><b>Sab</b><b>Min</b></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:5px">${cells}</div><div style="text-align:right;margin-top:8px"><button type="button" class="secondary" onclick="closeReportCalendar()">Tutup</button></div></div>`};
+const openReportDatePicker=()=>{const p=document.getElementById('reportCalendar');if(!p)return;window.amaReportCalendarMonth=window.reportDate||today();p.innerHTML=reportCalendarHTML();p.style.display='block'};
+const closeReportCalendar=()=>{const p=document.getElementById('reportCalendar');if(p)p.style.display='none'};
+const shiftReportCalendar=n=>{const [y,m]=window.amaReportCalendarMonth.split('-').map(Number);const d=new Date(y,m-1+n,1);window.amaReportCalendarMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;const p=document.getElementById('reportCalendar');if(p)p.innerHTML=reportCalendarHTML()};
+const chooseReportCalendarDate=v=>{window.reportDate=v;reports()};
+const clock=()=>{const n=new Date();return [n.getHours(),n.getMinutes(),n.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')};const money=n=>'Rp '+(Number(n)||0).toLocaleString('id-ID');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db={banks:[],cash:0,profit:0,customers:[],recipients:[],tx:[],internalTx:[],closed:[],next:1};db.banks=db.banks||[];db.customers=db.customers||[];db.recipients=db.recipients||[];db.tx=db.tx||[];db.internalTx=db.internalTx||[];db.closed=db.closed||[];db.cash=Number(db.cash)||0;db.profit=Number(db.profit)||0;db.next=db.next||1;db.settings=db.settings||{location:'',logo:'',logoSize:'medium',dashboardLogo:''};db.settings.dashboardLogo=db.settings.dashboardLogo||'';let selectedBankMutationId=null;let mutationFrom='';let mutationTo='';db.bankMutations=db.bankMutations||[];db.tariffs=db.tariffs||[
+{type:'Transfer Sesama Bank',min:0,max:1000000,fee:5000},
+{type:'Transfer Sesama Bank',min:1000001,max:5000000,fee:7000},
+{type:'Transfer Antarbank',min:0,max:1000000,fee:6500},
+{type:'Transfer Antarbank',min:1000001,max:5000000,fee:8500},
+{type:'Tarik Tunai',min:0,max:1000000,fee:5000},
+{type:'Tarik Tunai',min:1000001,max:5000000,fee:10000},
+{type:'Pembayaran Tagihan',min:0,max:999999999,fee:3000},
+{type:'Jasa Gesek ATM',min:0,max:999999999,fee:10000},
+{type:'Layanan Digital Lainnya',min:0,max:999999999,fee:5000}
+];db.tariffs=db.tariffs.filter(t=>t.type!=='E-Samsat');let amaAppStateReady=true,amaAppStateSaveQueued=false;const save=()=>Promise.resolve(true); // FULL ONLINE: state operasional hanya cache memori; sumber resmi Supabase.
+const types=['Transfer Sesama Bank','Transfer Antarbank','Transfer Luar Negeri','Tarik Tunai','Setor Pinjaman','PLN','Virtual Account','BPJS Kesehatan','Multifinance','Pulsa dan Paket Data','Voucher Game','BRIZZI','EWALLET','Jasa Gesek ATM'];
+function frame(h,d,html){$('view').innerHTML=`<div class="head"><div><h1>${h}</h1><div class="muted">${d}</div></div></div>${html}`}
+function go(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));let names={dashboard:'Dashboard AMA MART Digital',digital:'Transaksi Digital',balances:'Saldo Bank & Kas',customers:'Database Pelanggan',tariffs:'Database Tarif Admin Luar',recipients:'Database Bank & Penerima',reports:'Laporan Harian & Tutup Kasir',settings:'Pengaturan'};$('title').textContent=names[p];({dashboard,digital,balances,customers,tariffs,recipients,reports,settings}[p])()};$('nav').onclick=e=>{let b=e.target.closest('[data-p]');if(b)go(b.dataset.p)};
+function periodFilter(t,p){let d=new Date(t.date+'T12:00:00'),n=new Date();if(p==='Hari ini')return t.date===today();if(p==='Kemarin'){let y=new Date();y.setDate(y.getDate()-1);return t.date===isoDate(y)}if(p==='Bulan ini')return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();if(p==='Bulan lalu'){let m=new Date(n.getFullYear(),n.getMonth()-1,1);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}return d.getFullYear()===n.getFullYear()}
+function digitalTx(){return db.tx.filter(t=>t.status!=='DIBATALKAN')};function knownVAProviders(){const seen=new Set();return (db.tx||[]).map(t=>String(t.vaBank||'').trim()).filter(v=>{const k=v.toLocaleLowerCase('id-ID');if(!v||seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.localeCompare(b,'id-ID'))};function isCompletedDigitalTx(t){return (t.processingStatus||'PROCESSING')==='BERHASIL'};function profitSum(rows){return rows.reduce((s,t)=>s+(+t.net||0),0)}
+function customerPeriodRows(rows){let p=window.amaCustomerPeriod||'Hari ini',now=new Date(),start='',end=today();if(p==='Periode khusus'){start=window.amaCustomerStart||today();end=window.amaCustomerEnd||today()}else if(p==='Kemarin'){let d=new Date();d.setDate(d.getDate()-1);start=end=isoDate(d)}else if(p==='7 hari terakhir'){let d=new Date();d.setDate(d.getDate()-6);start=isoDate(d)}else if(p==='Bulan ini'){start=isoDate(new Date(now.getFullYear(),now.getMonth(),1))}else if(p==='Bulan lalu'){let d=new Date(now.getFullYear(),now.getMonth()-1,1);start=isoDate(d);end=isoDate(new Date(now.getFullYear(),now.getMonth(),0))}else if(p==='Tahun ini'){start=now.getFullYear()+'-01-01'}else{start=end=today()}if(start>end)return [];return rows.filter(t=>String(t.date||'')>=start&&String(t.date||'')<=end)}
+function setCustomerPeriod(v){window.amaCustomerPeriod=v;dashboard()}
+function setCustomerDates(){window.amaCustomerStart=$('customerStart').value;window.amaCustomerEnd=$('customerEnd').value;dashboard()}
+function dashboard(){
+ let rows=digitalTx().filter(isCompletedDigitalTx),bal=db.banks.reduce((s,b)=>s+b.balance,0),p=window.amaDashPeriod||'Hari ini',selected=rows.filter(t=>periodFilter(t,p)),gross=profitSum(selected);
+ let kinds=types.map(k=>{let a=selected.filter(t=>t.type===k);return {k,n:a.length,amt:a.reduce((s,t)=>s+(+t.amount||0),0),outer:a.reduce((s,t)=>s+(+t.outer||0),0),inner:a.reduce((s,t)=>s+(+t.inner||0),0),net:profitSum(a)}}).filter(x=>x.n).sort((a,b)=>b.net-a.net||b.n-a.n);
+ let max=Math.max(1,...kinds.map(x=>x.n)),maxNet=Math.max(1,...kinds.map(x=>Math.max(0,x.net)));
+ let dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ let dayRows=Array.from({length:7},(_,i)=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(6-i));let key=dayKey(d),a=rows.filter(t=>t.date===key);return {key,label:d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}),count:a.length,net:profitSum(a)}});
+ let todayDate=new Date();todayDate.setHours(12,0,0,0);let prevStart=new Date(todayDate);prevStart.setDate(prevStart.getDate()-13);let prevEnd=new Date(todayDate);prevEnd.setDate(prevEnd.getDate()-7);let prevA=rows.filter(t=>t.date>=dayKey(prevStart)&&t.date<=dayKey(prevEnd));let prevNet=profitSum(prevA),prevCount=prevA.length,weekNet=dayRows.reduce((n,x)=>n+x.net,0),weekCount=dayRows.reduce((n,x)=>n+x.count,0),weekDelta=weekNet-prevNet,weekPct=prevNet!==0?(weekDelta/Math.abs(prevNet))*100:null,weekMax=Math.max(1,...dayRows.map(x=>Math.max(0,x.net))); 
+ let weekTrend=weekDelta>0?'Naik':weekDelta<0?'Turun':'Tetap';let weekCompare=prevNet===0?(weekNet===0?'Belum ada keuntungan pada kedua periode':'Tidak dapat dihitung karena periode sebelumnya Rp0'):`${Math.abs(weekPct).toFixed(1)}% ${weekTrend.toLowerCase()} dibanding 7 hari sebelumnya`;
+ let dashboardYear=window.amaDashYear||new Date().getFullYear();
+ let monthNames=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+ let monthRows=monthNames.map((label,i)=>{let start=`${dashboardYear}-${String(i+1).padStart(2,'0')}-01`,end=dayKey(new Date(dashboardYear,i+1,0));let a=rows.filter(t=>String(t.date||'')>=start&&String(t.date||'')<=end);return {label,count:a.length,net:profitSum(a)}});
+ let yearNet=monthRows.reduce((n,x)=>n+x.net,0),yearCount=monthRows.reduce((n,x)=>n+x.count,0),monthMax=Math.max(1,...monthRows.map(x=>Math.max(0,x.net))),bestMonth=monthRows.slice().sort((a,b)=>b.net-a.net||b.count-a.count)[0];
+ let bankRows=db.banks.map(b=>`<div class="statrow"><span>${esc(b.name)}</span><b>${money(b.balance)}</b></div>`).join('')||'<div class="empty">Belum ada rekening modal.</div>';
+ let topProfit=kinds[0],topVolume=kinds.slice().sort((a,b)=>b.n-a.n||b.net-a.net)[0];
+ let serviceAnalysis=kinds.length?`<div class="grid two" style="margin-bottom:12px"><div class="card"><div class="label">Layanan paling menguntungkan</div><div style="font-weight:800;margin-top:5px">${esc(topProfit.k)}</div><div class="metric green">${money(topProfit.net)}</div><div class="small muted">${topProfit.n} transaksi</div></div><div class="card"><div class="label">Layanan paling banyak digunakan</div><div style="font-weight:800;margin-top:5px">${esc(topVolume.k)}</div><div class="metric">${topVolume.n} transaksi</div><div class="small muted">Keuntungan ${money(topVolume.net)}</div></div></div><div class="tablewrap"><table><tr><th>Jenis layanan</th><th class="num">Transaksi</th><th class="num">Admin Luar</th><th class="num">Admin Dalam</th><th class="num">Keuntungan bersih</th></tr>${kinds.map(x=>`<tr><td>${esc(x.k)}</td><td class="num">${x.n}</td><td class="num">${money(x.outer)}</td><td class="num">${money(x.inner)}</td><td class="num"><b>${money(x.net)}</b></td></tr>`).join('')}</table></div><div style="display:grid;gap:10px;margin-top:14px">${kinds.map((x,i)=>`<div><div class="statrow"><span>${i+1}. ${esc(x.k)}</span><b>${money(x.net)}</b></div><div class="bar"><span style="width:${Math.max(0,x.net)/maxNet*100}%"></span></div></div>`).join('')}</div>`:'<div class="empty">Belum ada transaksi berhasil pada periode ini.</div>';
+ let hour=new Date().getHours(),greeting=hour>=4&&hour<11?'Selamat Pagi':hour>=11&&hour<15?'Selamat Siang':hour>=15&&hour<18?'Selamat Sore':'Selamat Malam',quotes=['Setiap transaksi yang dilayani dengan amanah adalah langkah kecil menuju usaha yang lebih besar.','Layani dengan ramah, bekerja dengan teliti, dan tumbuh dengan konsisten.','Kepercayaan pelanggan adalah aset terbaik AMA MART.','Hari yang baik dimulai dari niat baik dan pelayanan terbaik.'];let quote=quotes[new Date().getDate()%quotes.length];
+ frame('Dashboard AMA MART Digital','Pantau modal, uang tunai, keuntungan, dan aktivitas layanan digital.',`<div class="dash-welcome"><div class="dash-welcome-main"><div class="dash-greeting">${greeting}, Selamat Datang!</div><p class="dash-motivation">${quote}</p><div class="dash-clock">AMA MART PAYMENT & SEMBAKO · DASHBOARD USAHA</div></div></div>
+<div class="grid cards dash-cards"><div class="card"><div class="label">Total saldo bank</div><div class="metric">${money(bal)}</div><div class="small">Gabungan seluruh rekening modal</div></div><div class="card"><div class="label">Uang tunai operasional</div><div class="metric">${money(db.cash)}</div><div class="small">Terpisah dari keuntungan admin</div></div><div class="card"><div class="label">Saldo keuntungan admin</div><div class="metric">${money(db.profit)}</div><div class="small">Akumulasi keuntungan bersih tersimpan</div></div><div class="card"><div class="label">Transaksi berhasil</div><div class="metric">${rows.length}</div><div class="small">Seluruh periode</div></div></div>
+<div class="grid two dash-panels" style="margin-top:13px"><div class="panel"><h3>Saldo masing-masing bank</h3>${bankRows}</div><div class="panel"><h3>Keuntungan admin berdasarkan periode</h3><div class="actions no-print" style="margin-top:0"><select id="dashPeriod" onchange="window.amaDashPeriod=this.value;dashboard()"><option ${p==='Hari ini'?'selected':''}>Hari ini</option><option ${p==='Kemarin'?'selected':''}>Kemarin</option><option ${p==='Bulan ini'?'selected':''}>Bulan ini</option><option ${p==='Bulan lalu'?'selected':''}>Bulan lalu</option><option ${p==='Tahun ini'?'selected':''}>Tahun ini</option></select></div><div class="metric green">${money(gross)}</div><div class="small muted">Admin Luar - Admin Dalam · ${p}</div><div class="statrow"><span>Total Admin Luar</span><b>${money(selected.reduce((s,t)=>s+(+t.outer||0),0))}</b></div><div class="statrow"><span>Total Admin Dalam</span><b>${money(selected.reduce((s,t)=>s+(+t.inner||0),0))}</b></div><div class="statrow"><span>Jumlah transaksi</span><b>${selected.length}</b></div></div></div>
+<div class="grid two dash-panels" style="margin-top:13px"><div class="panel"><h3>Statistik jenis transaksi · ${p}</h3>${types.map(k=>{let x=kinds.find(a=>a.k===k)||{n:0,amt:0};return `<div style="margin:12px 0"><div class="statrow"><span>${esc(k)} · ${x.n} transaksi</span><b>${money(x.amt)}</b></div><div class="bar"><span style="width:${x.n/max*100}%"></span></div></div>`}).join('')}</div><div class="panel"><h3>Pelanggan unggulan</h3><div class="actions no-print" style="margin-top:0"><select onchange="setCustomerPeriod(this.value)"><option ${(!window.amaCustomerPeriod||window.amaCustomerPeriod==='Hari ini')?'selected':''}>Hari ini</option><option ${window.amaCustomerPeriod==='Kemarin'?'selected':''}>Kemarin</option><option ${window.amaCustomerPeriod==='7 hari terakhir'?'selected':''}>7 hari terakhir</option><option ${window.amaCustomerPeriod==='Bulan ini'?'selected':''}>Bulan ini</option><option ${window.amaCustomerPeriod==='Bulan lalu'?'selected':''}>Bulan lalu</option><option ${window.amaCustomerPeriod==='Tahun ini'?'selected':''}>Tahun ini</option><option ${window.amaCustomerPeriod==='Periode khusus'?'selected':''}>Periode khusus</option></select></div>${window.amaCustomerPeriod==='Periode khusus'?`<div class="actions no-print"><label class="small">Dari <input id="customerStart" type="date" value="${window.amaCustomerStart||today()}" onchange="setCustomerDates()"></label><label class="small">Sampai <input id="customerEnd" type="date" value="${window.amaCustomerEnd||today()}" onchange="setCustomerDates()"></label></div>`:''}${customerRank(customerPeriodRows(rows)).slice(0,5).map((c,i)=>`<div class="statrow"><span>${i+1}. ${esc(c.name)}</span><b>${money(c.admin)}</b></div>`).join('')||'<div class="empty">Belum ada data pelanggan pada periode ini.</div>'}<div class="small muted">Peringkat berdasarkan total Admin Luar pada periode terpilih.</div></div></div>
+<div class="panel" style="margin-top:13px"><div class="statrow" style="align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Perkembangan keuntungan bulanan</h3><label class="small muted">Tahun <input type="number" min="2000" max="2100" value="${dashboardYear}" style="width:100px" onchange="window.amaDashYear=Math.max(2000,Math.min(2100,Number(this.value)||new Date().getFullYear()));dashboard()"></label></div><div class="grid two" style="margin:12px 0"><div class="card"><div class="label">Total keuntungan tahun ${dashboardYear}</div><div class="metric green">${money(yearNet)}</div><div class="small muted">${yearCount} transaksi berhasil</div></div><div class="card"><div class="label">Bulan dengan keuntungan terbesar</div><div style="font-weight:800;margin-top:5px">${bestMonth.net>0?bestMonth.label:'Belum ada'}</div><div class="metric">${money(bestMonth.net)}</div><div class="small muted">${bestMonth.count} transaksi</div></div></div><div style="display:grid;gap:10px">${monthRows.map((x,i)=>`<div><div class="statrow"><span>${monthNames[i]} ${dashboardYear} · ${x.count} transaksi</span><b>${money(x.net)}</b></div><div style="height:9px;background:#edf3ef;border-radius:99px;overflow:hidden;margin-top:5px"><span style="display:block;height:100%;width:${Math.max(0,x.net)/monthMax*100}%;background:linear-gradient(90deg,#13845f,#39b47d);border-radius:99px"></span></div></div>`).join('')}</div><div class="small muted" style="margin-top:9px">Berdasarkan keuntungan bersih transaksi berhasil (Admin Luar dikurangi Admin Dalam). Bulan tanpa transaksi ditampilkan Rp0.</div></div>
+<div class="panel" style="margin-top:13px"><h3>Tren keuntungan · 7 hari terakhir</h3><div class="grid two" style="margin-bottom:12px"><div class="card"><div class="label">Keuntungan 7 hari terakhir</div><div class="metric green">${money(weekNet)}</div><div class="small muted">${weekCount} transaksi berhasil</div></div><div class="card"><div class="label">Perbandingan dengan 7 hari sebelumnya</div><div class="metric" style="color:${weekDelta>0?'#13845f':weekDelta<0?'#c05a45':'#344054'}">${weekDelta>0?'+':''}${money(weekDelta)}</div><div class="small muted">${weekCompare}</div><div class="small muted">Sebelumnya: ${money(prevNet)} · ${prevCount} transaksi</div></div></div><div style="display:grid;gap:12px">${dayRows.map(x=>`<div><div class="statrow"><span>${x.label} · ${x.count} transaksi</span><b>${money(x.net)}</b></div><div class="bar"><span style="width:${Math.max(0,x.net)/weekMax*100}%"></span></div></div>`).join('')}</div><div class="small muted" style="margin-top:9px">Grafik menampilkan keuntungan bersih per hari (Admin Luar dikurangi Admin Dalam). Hari tanpa transaksi tetap ditampilkan sebagai Rp0.</div></div>
+<div class="panel" style="margin-top:13px"><h3>Analisis usaha · ${p}</h3><div class="small muted" style="margin-bottom:12px">Peringkat layanan dihitung berdasarkan keuntungan bersih (Admin Luar dikurangi Admin Dalam).</div>${serviceAnalysis}</div>
+<div class="panel" style="margin-top:13px"><h3>Transaksi terbaru</h3>${txTable(rows.slice(-6).reverse())}</div><div class="notice" style="margin-top:12px">Mode Full Online aktif: data operasional dan keuangan resmi dibaca serta disimpan melalui Supabase. Aplikasi ini memerlukan koneksi internet dan tidak menyimpan transaksi dalam antrean offline. Saldo awal dan saldo setiap rekening dikelola melalui menu Saldo Bank & Kas.</div>`)
+}
+function txTable(rows){return rows.length?`<div class="tablewrap"><table><tr><th>Referensi</th><th>Tanggal</th><th>Jenis</th><th>Pelanggan</th><th class="num">Nominal</th><th class="num">Admin Luar</th><th class="num">Admin Dalam</th><th class="num">Untung bersih</th><th>Status</th><th>Aksi</th></tr>${rows.map(t=>{let done=(t.processingStatus||'PROCESSING')==='BERHASIL';let ref=String(t.ref);return `<tr><td>${esc(t.ref)}</td><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.customer||'-')}</td><td class=\"num\">${money(t.amount)}</td><td class=\"num\">${money(t.outer)}</td><td class=\"num\">${money(t.inner)}</td><td class=\"num\">${money(t.net)}</td><td><span class=\"${done?'processed-pill':'processing-pill'}\">${done?'Berhasil':'Processing'}</span></td><td><div class=\"history-actions\"><button class=\"history-icon-btn\" title=\"Lihat detail transaksi\" aria-label=\"Lihat detail transaksi\" onclick=\"openTxDetail('${ref}')\">&#128065;</button><button class=\"history-icon-btn\" title=\"Cetak ulang struk\" aria-label=\"Cetak ulang struk\" onclick=\"reprintReceipt('${ref}')\">&#128424;</button></div></td></tr>`}).join('')}</table></div>`:'<div class=\"empty\">Belum ada transaksi.</div>'}
+function openTxDetail(ref){
+ const t=db.tx.find(x=>String(x.ref)===String(ref));
+ if(!t){alert('Transaksi tidak ditemukan.');return}
+ const done=(t.processingStatus||'PROCESSING')==='BERHASIL';
+ const clean=v=>{const s=String(v??'').trim();return s&&s!=='-'?s:''};
+ const first=(...values)=>values.map(clean).find(Boolean)||'-';
+ const isEwallet=/^e.?wallet$/i.test(String(t.type||'').trim())||/e.?wallet/i.test(String(t.type||''));
+ const isVirtualAccount=/^virtual account$/i.test(String(t.type||'').trim());
+ const bank=first(t.destBank,t.vaBank,t.source);
+ const account=first(t.destAccount,t.vaNumber);
+ const accountName=first(t.destName,t.vaOwner,t.bpjsOwner,t.plnName,t.mfOwner);
+ const total=(Number(t.amount)||0)+(Number(t.outer)||0);
+ let fields;
+ if(isEwallet){
+  fields=[
+   ['No Referensi',first(t.ref)],
+   ['Nama Pelanggan',first(t.customer)],
+   ['Jenis E-Wallet',first(t.ewKind)],
+   ['No. Tujuan',first(t.ewTarget,t.phone)],
+   ['Nama Pemilik E-Wallet',first(t.ewOwner)],
+   ['Bank Sumber',first(t.source)],
+   ['Nominal',money(t.amount)],
+   ['Admin',money(t.outer)],
+   ['Total Bayar',money(total)]
+  ];
+ }else{
+  fields=[
+   ['No Referensi',first(t.ref)],
+   ['Nama Pelanggan',first(t.customer)],
+   ['No. Pel',isVirtualAccount?first(t.phone):first(t.phone,t.plnMeter,t.vaNumber,t.bpjsNumber,t.mfContract,t.topTarget,t.gameId,t.brizziNumber,t.ewTarget)],
+   ['Nama Bank',bank],
+   ['No. Rek',account],
+   ['Nama Rek.',accountName],
+   ['Nominal',money(t.amount)],
+   ['Admin',money(t.outer)],
+   ['Total Bayar',money(total)]
+  ];
+ }
+ const modal=document.getElementById('txDetailModal');
+ modal.dataset.ref=t.ref;
+ document.getElementById('txDetailTitle').textContent='Detail Transaksi · '+t.ref;
+ document.getElementById('txDetailFields').innerHTML=fields.map(([k,v])=>`<div class="tx-detail-item"><span class="tx-detail-label">${esc(k)}</span><span class="tx-detail-colon">:</span><b>${esc(v??'-')}</b></div>`).join('');
+ document.getElementById('txProcessedCheck').checked=done;
+ document.getElementById('txProcessSave').textContent=done?'Status Sudah Berhasil':'Simpan Status Berhasil';
+ modal.style.display='flex';
+}
+function closeTxDetail(){const m=document.getElementById('txDetailModal');if(m)m.style.display='none'}
+async function confirmTxProcessed(){const m=document.getElementById('txDetailModal'),ref=m?.dataset.ref,t=db.tx.find(x=>String(x.ref)===String(ref));if(!t)return;const checked=document.getElementById('txProcessedCheck').checked;if(!checked){alert('Centang Berhasil Diproses terlebih dahulu.');return}if(t.processingStatus==='BERHASIL'){alert('Transaksi ini sudah berstatus Berhasil. Saldo dan keuntungan tidak akan dicatat ulang.');return}const btn=document.getElementById('txProcessSave');btn.disabled=true;btn.textContent='Menyimpan…';try{if(t.cloudId){const cloud=window.amaMartCloud;if(!cloud?.ready||!cloud?.client)throw new Error('Sesi Owner Supabase Digital belum aktif. Silakan login ulang.');const {data,error}=await cloud.client.rpc('mark_digital_transaction_processed',{p_transaction_id:t.cloudId});if(error)throw error;if(data!==true&&data!==false)throw new Error('Respons database tidak valid. Status transaksi tidak diubah oleh aplikasi.');const newlyProcessed=data===true;await amaMartRefreshDigital();const saved=db.tx.find(x=>String(x.ref)===String(ref))||{...t,processingStatus:'BERHASIL'};closeTxDetail();const active=document.querySelector('.nav button.active')?.dataset.p||'digital';if(active==='reports')reports();else if(active==='dashboard')dashboard();else digital();alert(newlyProcessed?'Transaksi berhasil dikonfirmasi. Saldo dan keuntungan sudah diperbarui satu kali.':'Transaksi ini sebelumnya sudah diproses. Tidak ada pencatatan saldo atau keuntungan tambahan.')}else{throw new Error('Transaksi ini belum memiliki ID cloud. Status tidak diubah agar tidak hanya tersimpan di perangkat ini.')}}catch(e){document.getElementById('txProcessedCheck').checked=false;alert('Status belum berhasil diperbarui. Saldo, kas, dan keuntungan tidak berubah jika proses konfirmasi gagal.\n\n'+(e.message||e))}finally{btn.disabled=false;btn.textContent='Simpan Status Berhasil'}}
+
+function searchHistoryByRef(value){let q=String(value||'').trim().toLowerCase(),selectedDate=String($('historyDateFilter')?.value||''),rows=digitalTx().slice().reverse();if(selectedDate)rows=rows.filter(t=>String(t.date||'')===selectedDate);else rows=rows.slice(0,20);if(q)rows=rows.filter(t=>String(t.ref||'').toLowerCase().includes(q));$('historyResults').innerHTML=txTable(rows);}
+function resetHistoryDate(){const d=$('historyDateFilter');if(d)d.value='';searchHistoryByRef($('historyRefSearch')?.value||'');}
+function reprintReceipt(ref){let t=db.tx.find(x=>String(x.ref)===String(ref));if(!t){alert('Transaksi dengan nomor referensi tersebut tidak ditemukan.');return}printReceipt(t,true)}
+function tariffFor(type,amount){let t=db.tariffs.find(x=>x.type===type&&amount>=x.min&&amount<=x.max);return t?Number(t.fee)||0:0}
+const serviceGroups={
+'LAYANAN BANK':[['Transfer Sesama Bank','⇄'],['Transfer Antarbank','🏦'],['Transfer Luar Negeri','🌐'],['Tarik Tunai','💵'],['Setor Pinjaman','🏧']],
+'PEMBAYARAN':[['PLN','⚡'],['Virtual Account','▣'],['BPJS Kesehatan','✚'],['Multifinance','🚗']],
+'TOP UP':[['Pulsa dan Paket Data','📱'],['Voucher Game','🎮'],['BRIZZI','💳'],['EWALLET','wallet-ewallet']],
+'TRANSAKSI LAINNYA':[['Jasa Gesek ATM','💳'],['Pindah Saldo','🔁'],['Tambah Saldo Tunai','💵'],['Tarik Saldo Tunai','↘']]
+};
+let activeServiceGroup='LAYANAN BANK';
+function walletMark(ico){
+ const marks={
+  'wallet-ewallet':'<span class="wallet-word" style="color:#287b58;font-size:17px">E-WALLET</span>',
+  'wallet-dana':'<span class="wallet-word dana-word">DANA</span>',
+  'wallet-shopee':'<span class="shopee-bag">S</span><span class="wallet-word shopee-word">ShopeePay</span>',
+  'wallet-ovo':'<span class="wallet-word ovo-word">OVO</span>',
+  'wallet-gopay':'<span class="wallet-word gopay-word">goPay</span>',
+  'wallet-linkaja':'<span class="link-mark">↗</span><span class="wallet-word linkaja-word">LinkAja</span>'
+ };
+ return marks[ico]||ico;
+}
+function digital(){
+let bankOpts=db.banks.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} — ${money(b.balance)}</option>`).join(''),
+recipientBanks=[...new Set(db.recipients.map(r=>r.bank))].map(b=>`<option>${esc(b)}</option>`).join(''),
+nextRef='AMA-'+String(db.next).padStart(5,'0');
+let tabs=Object.keys(serviceGroups).map(g=>`<button type="button" class="category-tab ${g===activeServiceGroup?'active':''}" onclick="setServiceGroup('${g}')">${g}</button>`).join('');
+let tiles=serviceGroups[activeServiceGroup].map(([name,ico],idx)=>{let action=['Pindah Saldo','Tambah Saldo Tunai','Tarik Saldo Tunai'].includes(name)?`openInternalModal('${name}')`:`openTxModal('${name.replace(/'/g,"\\'")}')`;return `<button type="button" class="service-tile service-color-${idx%6} ${String(ico).startsWith('wallet-')?'wallet-tile':''}" onclick="${action}"><span class="svc-icon ${String(ico).startsWith('wallet-')?ico:''}">${walletMark(ico)}</span><strong>${name}</strong></button>`}).join('');
+let form=`<div class="notice">Jangan mencatat PIN, CVV, OTP, kata sandi, atau data rahasia kartu. Untuk transaksi kartu, gunakan perangkat dan prosedur pembayaran resmi yang disetujui penyedia layanan. Pastikan transaksi sah dan sesuai ketentuan bank/jaringan.</div>
+<div class="form">
+<div class="field" id="dateWrap"><label>Tanggal</label><input type="date" id="date" value="${today()}"></div>
+<div class="field" id="refWrap"><label>Nomor referensi AMA MART</label><input id="ref" value="${nextRef}" readonly></div>
+<div class="field" id="providerRefWrap"><label>Nomor referensi bank/provider</label><input id="providerRef" placeholder="Nomor referensi dari bank/provider (opsional)"></div>
+<div class="field" id="plnKindWrap"><label>Jenis Layanan PLN</label><select id="plnKind"><option value="Token Listrik">Token Listrik</option><option value="Tagihan Listrik">Tagihan Listrik</option></select></div>
+<div class="field" id="custWrap"><label>Nama pelanggan</label><input id="cust" list="customerList" placeholder="Pilih atau ketik nama pelanggan" oninput="showCustomerTransferHistory()" autocomplete="off"><datalist id="customerList">${db.customers.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></div>
+<div class="field" id="phoneWrap"><label>Nomor HP (opsional)</label><input id="phone" inputmode="tel" placeholder="Kontak pelanggan"></div>
+<div class="field" id="vaBankWrap"><label>Nama Bank</label><input id="vaBank" list="vaProviderList" placeholder="Ketik atau pilih nama bank tujuan"><datalist id="vaProviderList">${knownVAProviders().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+<div class="field" id="vaNumberWrap"><label>Nomor Virtual Account</label><input id="vaNumber" placeholder="Masukkan nomor Virtual Account"></div>
+<div class="field" id="vaOwnerWrap"><label>Nama Pemilik Virtual Account</label><input id="vaOwner" placeholder="Nama pemilik Virtual Account"></div>
+<div class="field" id="bpjsKindWrap"><label>Jenis Layanan BPJS</label><select id="bpjsKind"><option value="Iuran">Iuran</option><option value="Denda">Denda</option></select></div>
+<div class="field" id="bpjsNumberWrap"><label>Nomor BPJS</label><input id="bpjsNumber" placeholder="Masukkan nomor BPJS"></div>
+<div class="field" id="bpjsOwnerWrap"><label>Nama Pemilik BPJS</label><input id="bpjsOwner" placeholder="Nama pemilik BPJS"></div>
+<div class="field" id="mfKindWrap"><label>Jenis Cicilan</label><select id="mfKind"><option>ADIRA</option><option>Akulaku</option><option>BAF</option><option>BFI</option><option>FIF</option><option>Indomobil</option><option>Kredivo</option><option>Mandiri Tunas Finance</option><option>Mandiri Utama Finance</option><option>Mega Finance</option><option>MPM Finance</option><option>OTO</option><option>Pegadaian</option><option>ShopeePay Later</option><option>SPinjam</option></select></div>
+<div class="field" id="mfContractWrap"><label>Nomor Kontrak</label><input id="mfContract" placeholder="Masukkan nomor kontrak"></div>
+<div class="field" id="mfOwnerWrap"><label>Nama Pemilik Tagihan</label><input id="mfOwner" placeholder="Nama pemilik tagihan"></div><div class="field" id="topProductWrap"><label>Jenis Produk</label><select id="topProduct"><option>Pulsa</option><option>Paket Data</option></select></div>
+<div class="field" id="topProviderWrap"><label>Provider</label><select id="topProvider"><option>Telkomsel</option><option>Indosat</option><option>XL</option><option>Tri</option><option>Smartfren</option><option>Provider lainnya</option></select></div>
+<div class="field" id="topTargetWrap"><label>Nomor HP Tujuan</label><input id="topTarget" inputmode="tel" placeholder="Masukkan nomor HP tujuan"></div>
+<div class="field" id="gameProductWrap"><label>Jenis Produk</label><select id="gameProduct"><option>Voucher Game</option><option>Top Up Game</option></select></div>
+<div class="field" id="gameProviderWrap"><label>Provider / Game</label><select id="gameProvider" onchange="toggleOtherGame()"><option>Mobile Legends</option><option>Free Fire</option><option>PUBG Mobile</option><option>Roblox</option><option>Genshin Impact</option><option>Valorant</option><option>Steam</option><option value="Lainnya">Lainnya</option></select><input id="gameProviderOther" class="hidden" style="margin-top:7px" placeholder="Ketik nama game lainnya"></div>
+<div class="field" id="gameIdWrap"><label>ID Game / User ID</label><input id="gameId" placeholder="Masukkan ID Game / User ID"></div>
+<div class="field" id="brizziNumberWrap"><label>Nomor Kartu BRIZZI</label><input id="brizziNumber" placeholder="Masukkan nomor kartu BRIZZI"></div>
+<div class="field" id="ewKindWrap"><label>Jenis E-Wallet</label><select id="ewKind" onchange="lookupEwalletOwner(true)"><option>DANA</option><option>ShopeePay</option><option>OVO</option><option>GoPay</option><option>LinkAja</option></select></div>
+<div class="field" id="ewTargetWrap"><label>Nomor HP / Nomor Akun Tujuan</label><input id="ewTarget" placeholder="Masukkan nomor HP / akun tujuan" oninput="lookupEwalletOwner()" onchange="lookupEwalletOwner()"></div>
+<div class="field" id="ewOwnerWrap"><label>Nama Pemilik E-Wallet</label><input id="ewOwner" placeholder="Nama pemilik E-Wallet" oninput="this.dataset.autoOwner='';"></div>
+<div class="field" id="plnMeterWrap"><label>Nomor Meter / ID Pelanggan</label><input id="plnMeter" inputmode="numeric" placeholder="Masukkan nomor meter atau ID pelanggan"></div>
+<div class="field" id="plnNameWrap"><label>Nama Pelanggan PLN</label><input id="plnName" placeholder="Nama pemilik meter / ID pelanggan"></div>
+<div class="field" id="amountWrap"><label>Nominal transaksi</label><input id="amount" type="text" inputmode="numeric" autocomplete="off" min="0" value="0" oninput="previewNet()"></div>
+<div class="field" id="sourceWrap"><label id="sourceLabel">Sumber saldo / rekening modal</label><select id="source" onchange="updateSelectedSourceBalance()">${bankOpts}</select><div class="source-balance-panel"><div><span class="source-balance-caption">SALDO REKENING TERPILIH</span><strong id="sourceBalanceValue">Saldo belum tersedia</strong></div><button type="button" class="secondary source-transfer-btn" onclick="openInternalModal('Pindah Saldo',true)">↔ Pindah Saldo</button></div></div>
+
+
+<div class="field" id="destBankWrap"><label>Bank rekening tujuan</label><input id="destBank" list="destBankList" placeholder="Pilih atau ketik bank" oninput="lookupRecipient()" onchange="lookupRecipient()"><datalist id="destBankList">${recipientBanks}</datalist></div>
+<div class="field" id="destAccountWrap"><label>Nomor rekening tujuan</label><input id="destAccount" inputmode="numeric" placeholder="Nomor rekening tujuan" oninput="lookupRecipient()"></div>
+<div class="field" id="destNameWrap"><label>Nama pemilik rekening tujuan</label><input id="destName" placeholder="Terisi otomatis dari database atau isi manual"></div>
+<div class="field address-field" id="destAddressWrap"><label>Alamat Tujuan <span class="required-tag">Wajib diisi</span></label><textarea id="destAddress" rows="4" placeholder="Masukkan alamat lengkap penerima di luar negeri, termasuk kota, kode pos, dan negara"></textarea><div class="field-hint">Isi alamat lengkap penerima agar tujuan transfer luar negeri jelas.</div></div>
+<div class="field" id="outerWrap"><label>Admin Luar · otomatis dari tarif, bisa diedit manual</label><input id="outer" type="text" inputmode="numeric" autocomplete="off" min="0" value="0" oninput="previewNet(false)"></div>
+<div class="field" id="innerWrap"><label>Admin Dalam · isi manual</label><input id="inner" type="text" inputmode="numeric" autocomplete="off" min="0" value="0" oninput="previewNet(false)"></div>
+<div class="field" id="netWrap"><label>Keuntungan bersih (otomatis)</label><input id="net" readonly value="Rp 0"></div>
+</div>
+<div class="tx-actions"><span class="receipt-auto-note">Struk dicetak otomatis setelah transaksi berhasil</span><div class="tx-action-buttons"><button onclick="saveTx()">PROSES</button><button class="secondary" onclick="previewNet()">Hitung keuntungan</button><button class="secondary" onclick="closeTxModal()">Batal</button></div></div><div id="txmsg"></div>`;
+frame('Transaksi Digital','Pilih kategori, kemudian pilih layanan yang ingin diproses.',`
+<div class="panel"><div class="category-tabs">${tabs}</div><h2 style="margin:4px 0 8px">${activeServiceGroup}</h2><div class="service-grid">${tiles}</div></div>
+${activeServiceGroup==='TRANSAKSI LAINNYA'?`<div class="panel" style="margin-top:13px"><h3>Riwayat transaksi internal</h3><div class="notice">Transaksi internal tidak menambah keuntungan admin dan tidak masuk hitungan transaksi pelanggan.</div><div class="tablewrap"><table><tr><th>Referensi</th><th>Tanggal</th><th>Jenis</th><th>Detail</th><th class="num">Nominal</th></tr>${(db.internalTx||[]).slice().reverse().slice(0,30).map(x=>`<tr><td>${esc(x.ref)}</td><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td><td class="num">${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada transaksi internal.</td></tr>'}</table></div></div>`:''}
+<div id="internalModal" class="modal-backdrop"><section class="tx-modal" style="max-width:620px"><div class="modal-head"><h2 id="internalTitle">Transaksi Internal</h2><button type="button" class="modal-close" onclick="closeInternalModal()">✕ Tutup</button></div><div id="internalForm"></div></section></div>
+<div id="txModal" class="modal-backdrop"><section class="tx-modal"><div class="modal-head"><div><h2 id="modalServiceTitle">Input Transaksi</h2><div class="muted">Isi data sesuai jenis layanan yang dipilih.</div></div><button type="button" class="modal-close" onclick="closeTxModal()">✕ Tutup</button></div><input type="hidden" id="type" value="${types[0]}">${form}</section></div>
+
+<div class="panel" style="margin-top:13px"><h3>Riwayat transaksi</h3><div class="form" style="grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);max-width:760px;margin:10px 0 13px"><div class="field"><label for="historyRefSearch">Cari Nomor Referensi AMA MART</label><input id="historyRefSearch" placeholder="Contoh: AMA-00006" oninput="searchHistoryByRef(this.value)"></div><div class="field"><label for="historyDateFilter">Tampilkan transaksi berdasarkan tanggal</label><div style="display:flex;gap:8px"><input id="historyDateFilter" type="date" onchange="searchHistoryByRef($('historyRefSearch')?.value||'')"><button type="button" class="secondary" onclick="resetHistoryDate()" title="Reset filter tanggal">Reset</button></div></div></div><div id="historyResults">${txTable(digitalTx().slice(-20).reverse())}</div></div>`);
+}
+function openInternalModal(type,returnToTx=false){
+ window.__amaMartInternalReturnToTx=!!returnToTx;
+ const selectedSource=returnToTx?($('source')?.value||''):'';
+ const bankOptions=db.banks.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} — ${money(b.balance)}</option>`).join('');
+ $('internalTitle').textContent=type;
+ let body='';
+ if(type==='Pindah Saldo') {const cashOption='<option value="__CASH_OPERATIONAL__">Uang Tunai Operasional — '+money(db.cash)+'</option>';const bankAndCashOptions=bankOptions+cashOption;body=`<div class="notice">Pindahkan saldo antar rekening bank atau antara rekening bank dan uang tunai operasional. Nominal yang dipindahkan sama persis; tidak mengubah Admin Luar, Admin Dalam, atau keuntungan.</div><div class="form"><div class="field"><label>Tanggal</label><input id="intDate" type="date" value="${today()}"></div><div class="field"><label>Nominal pindah saldo</label><input id="intAmount" type="text" inputmode="numeric" autocomplete="off" min="1" placeholder="Masukkan nominal"></div><div class="field"><label>Sumber saldo</label><select id="intFrom">${bankAndCashOptions}</select></div><div class="field"><label>Tujuan saldo</label><select id="intTo">${bankAndCashOptions}</select></div><div class="field" style="grid-column:1/-1"><label>Keterangan (opsional)</label><input id="intNote" placeholder="Contoh: Pemindahan modal ke kas operasional"></div></div>`;}
+ else if(type==='Tambah Saldo Tunai') body=`<div class="notice">Mencatat tambahan uang tunai yang dimasukkan ke kas operasional. Tidak dihitung sebagai pendapatan jasa maupun keuntungan admin.</div><div class="form"><div class="field"><label>Tanggal</label><input id="intDate" type="date" value="${today()}"></div><div class="field"><label>Nominal tambahan tunai</label><input id="intAmount" type="text" inputmode="numeric" autocomplete="off" min="1" placeholder="Masukkan nominal"></div><div class="field" style="grid-column:1/-1"><label>Sumber tambahan tunai</label><input id="intOwner" value="Tambahan modal tunai" placeholder="Contoh: Setoran pemilik modal"></div><div class="field" style="grid-column:1/-1"><label>Keterangan (opsional)</label><input id="intNote" placeholder="Catatan tambahan"></div></div>`;
+ else body=`<div class="notice">Mencatat uang tunai yang dikeluarkan dari kas dan dikembalikan kepada pemilik modal. Saldo kas berkurang, bukan biaya admin atau pengurang keuntungan.</div><div class="form"><div class="field"><label>Tanggal</label><input id="intDate" type="date" value="${today()}"></div><div class="field"><label>Nominal pengembalian</label><input id="intAmount" type="text" inputmode="numeric" autocomplete="off" min="1" placeholder="Masukkan nominal"></div><div class="field" style="grid-column:1/-1"><label>Penerima</label><input id="intOwner" value="Pemilik Modal" placeholder="Nama pemilik modal"></div><div class="field" style="grid-column:1/-1"><label>Keterangan (opsional)</label><input id="intNote" placeholder="Catatan tambahan"></div></div>`;
+ $('internalForm').innerHTML=body+`<div class="actions"><button onclick="saveInternalTx('${type}')">Simpan Transaksi</button><button class="secondary" onclick="closeInternalModal()">Batal</button></div>`;
+ if(type==='Pindah Saldo'&&returnToTx&&selectedSource&&db.banks.some(b=>b.name===selectedSource))$('intTo').value=selectedSource;
+ $('internalModal').classList.add('show');$('intAmount').focus();
+}
+function closeInternalModal(){if($('internalModal'))$('internalModal').classList.remove('show');window.__amaMartInternalReturnToTx=false}
+const amaFullOnlineKeys=new Map();
+function amaFullOnlineKey(scope,fingerprint){const k=scope+'|'+fingerprint;if(!amaFullOnlineKeys.has(k)){const id=(crypto&&crypto.randomUUID)?crypto.randomUUID():'online-'+Date.now()+'-'+Math.random().toString(36).slice(2);amaFullOnlineKeys.set(k,id)}return amaFullOnlineKeys.get(k)}
+function amaFullOnlineClearKey(scope,fingerprint){amaFullOnlineKeys.delete(scope+'|'+fingerprint)}
+function amaFullOnlineRequireCloud(){if(!navigator.onLine)throw new Error('Koneksi internet tidak tersedia. Full Online tidak menyimpan transaksi secara offline.');const c=window.amaMartCloud;if(!c?.ready||!c.client)throw new Error('Silakan login dan tunggu koneksi Supabase siap sebelum menyimpan transaksi.');return c}
+async function saveInternalTx(type){
+ const cloud=window.amaMartCloud;
+ const date=$('intDate').value,amount=parseAmountValue($('intAmount').value),note=$('intNote')?.value.trim()||'';
+ if(!date||!Number.isFinite(amount)||amount<=0){alert('Tanggal dan nominal harus diisi dengan benar.');return}
+ let from='',to='',owner='';
+ if(type==='Pindah Saldo'){
+  from=$('intFrom').value;to=$('intTo').value;
+  if(!from||!to||from===to){alert('Pilih sumber dan tujuan saldo yang berbeda.');return}
+  const cashKey='__CASH_OPERATIONAL__',sourceIsCash=from===cashKey,destIsCash=to===cashKey;
+  const source=sourceIsCash?null:db.banks.find(b=>b.name===from),dest=destIsCash?null:db.banks.find(b=>b.name===to);
+  if((!sourceIsCash&&!source)||(!destIsCash&&!dest)){alert('Rekening asal atau tujuan tidak ditemukan.');return}
+  if(sourceIsCash&&db.cash<amount){alert('Uang tunai operasional tidak mencukupi berdasarkan data terakhir.');return}
+  if(!sourceIsCash&&source.balance<amount){alert('Saldo rekening asal tidak mencukupi berdasarkan data terakhir.');return}
+ }else if(type==='Tambah Saldo Tunai'){
+  owner=$('intOwner').value.trim()||'Tambahan modal tunai';
+ }else{
+  owner=$('intOwner').value.trim()||'Pemilik Modal';
+  if(db.cash<amount){alert('Uang tunai operasional tidak mencukupi berdasarkan data terakhir.');return}
+ }
+ const payloadBase={type,date,amount,from,to,owner,note};
+ const fingerprint=JSON.stringify(payloadBase);
+ const onlineCloud=amaFullOnlineRequireCloud();
+ const persistentKey=amaFullOnlineKey('internal',fingerprint);
+ const button=$('internalForm')?.querySelector('.actions button');
+ if(button){button.disabled=true;button.textContent='Menyimpan transaksi…'}
+ try{
+  const {data:result,error}=await onlineCloud.client.rpc('post_internal_transaction',{p_tx:{...payloadBase,idempotency_key:persistentKey}});
+  if(error)throw error;
+  if(!result?.ok)throw new Error('Server tidak mengonfirmasi transaksi internal.');
+  await amaMartRefreshDigital();
+  amaFullOnlineClearKey('internal',fingerprint);
+  const returnToTx=!!window.__amaMartInternalReturnToTx;
+  closeInternalModal();
+  if(returnToTx){refreshTransactionSourceOptions();updateSelectedSourceBalance();window.__amaMartInternalReturnToTx=false;}else{digital();}
+  alert(result.duplicate?'Transaksi internal ini sudah pernah tersimpan. Data cloud telah dimuat ulang.':'Transaksi internal berhasil disimpan ke Supabase Digital.');
+ }catch(e){
+  alert('Transaksi internal belum dapat dipastikan berhasil: '+(e?.message||e)+'. Jangan ubah nominal; coba ulangi data yang sama agar kunci idempotensi tetap digunakan.');
+ }finally{if(button){button.disabled=false;button.textContent='Simpan Transaksi'}}
+}
+function setServiceGroup(group){activeServiceGroup=group;digital()}
+function updateSelectedSourceBalance(){
+ const select=$('source'),value=$('sourceBalanceValue');if(!select||!value)return;
+ const cloud=window.amaMartCloud,bank=db.banks.find(b=>b.name===select.value);
+ if(!cloud?.ready||!bank){value.textContent='Saldo belum tersedia';value.style.color='#718078';return}
+ value.textContent=money(bank.balance);value.style.color=bank.balance>0?'#126b4e':'#a63b3b';
+}
+function refreshTransactionSourceOptions(){
+ const select=$('source');if(!select)return;const selected=select.value;
+ select.innerHTML=db.banks.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} — ${money(b.balance)}</option>`).join('');
+ if(db.banks.some(b=>b.name===selected))select.value=selected;else if(db.banks.length)select.value=db.banks[0].name;
+}
+function openTxModal(type){
+if(!$('txModal'))return;
+$('type').value=type;
+$('modalServiceTitle').textContent='Input Transaksi · '+type;
+$('txModal').classList.add('show');
+typeChanged();
+updateSelectedSourceBalance();
+if($('amount'))$('amount').focus();
+}
+function closeTxModal(){if($('txModal'))$('txModal').classList.remove('show');closeCustomerTransferHistory()}
+function toggleOtherGame(){if($('gameProviderOther'))$('gameProviderOther').classList.toggle('hidden',$('gameProvider').value!=='Lainnya')}
+function typeChanged(){
+let t=$('type').value,gesek=t==='Jasa Gesek ATM',tarik=t==='Tarik Tunai',
+transfer=['Transfer Sesama Bank','Transfer Antarbank','Transfer Luar Negeri'].includes(t),
+intl=t==='Transfer Luar Negeri',loan=t==='Setor Pinjaman',pln=t==='PLN',
+va=t==='Virtual Account',bpjs=t==='BPJS Kesehatan',mf=t==='Multifinance',
+pulsa=t==='Pulsa dan Paket Data',game=t==='Voucher Game',brizzi=t==='BRIZZI',ew=t==='EWALLET',
+recipient=transfer||loan,
+hideProvider=['Transfer Sesama Bank','Transfer Antarbank','Transfer Luar Negeri','Tarik Tunai','Setor Pinjaman','PLN','Virtual Account','BPJS Kesehatan','Multifinance','Pulsa dan Paket Data','Voucher Game','BRIZZI','EWALLET'].includes(t);
+$('sourceWrap').classList.toggle('hidden',gesek);$('source').disabled=gesek;$('sourceLabel').textContent=tarik?'Penarikan Ke':'Sumber saldo / rekening modal';
+$('destBankWrap').classList.toggle('hidden',!recipient);$('destAccountWrap').classList.toggle('hidden',!recipient);$('destNameWrap').classList.toggle('hidden',!recipient);
+$('destAddressWrap').classList.toggle('hidden',!intl);
+['plnKindWrap','plnMeterWrap','plnNameWrap'].forEach(id=>$(id).classList.toggle('hidden',!pln));
+['vaBankWrap','vaNumberWrap','vaOwnerWrap'].forEach(id=>$(id).classList.toggle('hidden',!va));
+['bpjsKindWrap','bpjsNumberWrap','bpjsOwnerWrap'].forEach(id=>$(id).classList.toggle('hidden',!bpjs));
+['mfKindWrap','mfContractWrap','mfOwnerWrap'].forEach(id=>$(id).classList.toggle('hidden',!mf));
+['topProductWrap','topProviderWrap','topTargetWrap'].forEach(id=>$(id).classList.toggle('hidden',!pulsa));
+['gameProductWrap','gameProviderWrap','gameIdWrap'].forEach(id=>$(id).classList.toggle('hidden',!game));
+$('brizziNumberWrap').classList.toggle('hidden',!brizzi);
+['ewKindWrap','ewTargetWrap','ewOwnerWrap'].forEach(id=>$(id).classList.toggle('hidden',!ew));
+$('providerRefWrap').classList.toggle('hidden',hideProvider||gesek);
+$('amountWrap').classList.toggle('hidden',gesek);
+$('innerWrap').classList.toggle('hidden',gesek||tarik);$('inner').value=tarik?'0':$('inner').value;$('inner').readOnly=tarik;
+$('plnKindWrap').querySelector('label').textContent='Jenis Layanan';
+$('destBankWrap').querySelector('label').textContent=loan?'Nama Bank':'Bank rekening tujuan';
+$('destAccountWrap').querySelector('label').textContent=loan?'Nomor Rekening':'Nomor rekening tujuan';
+$('destNameWrap').querySelector('label').textContent=loan?'Nama pemilik pinjaman':'Nama pemilik rekening tujuan';
+const form=$('dateWrap').parentElement;
+// Semua formulir dimulai dengan data pelanggan, lalu sumber saldo/modal.
+// Kolom khusus layanan menyusul; susunan yang telah disepakati dipertahankan.
+let order=['dateWrap','refWrap','custWrap','phoneWrap'];
+if(!gesek)order.push('sourceWrap');
+if(transfer){
+ order.push('destBankWrap','destAccountWrap','destNameWrap','amountWrap','outerWrap','innerWrap');
+ if(intl)order.push('destAddressWrap');
+ order.push('netWrap');
+}else if(loan){
+ order.push('destBankWrap','destAccountWrap','destNameWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(pln){
+ order.push('plnKindWrap','plnMeterWrap','plnNameWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(va){
+ order.push('vaBankWrap','vaNumberWrap','vaOwnerWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(bpjs){
+ order.push('bpjsKindWrap','bpjsNumberWrap','bpjsOwnerWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(mf){
+ order.push('mfKindWrap','mfContractWrap','mfOwnerWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(pulsa){
+ order.push('topProductWrap','topProviderWrap','topTargetWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(game){
+ order.push('gameProductWrap','gameProviderWrap','gameIdWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(brizzi){
+ order.push('brizziNumberWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(ew){
+ order.push('ewKindWrap','ewTargetWrap','ewOwnerWrap','amountWrap','outerWrap','innerWrap','netWrap');
+}else if(gesek){
+ order.push('outerWrap','netWrap');
+}else{
+ order.push('amountWrap','outerWrap','innerWrap','netWrap');
+}
+// Referensi bank/provider hanya dipakai pada layanan lain yang memang memerlukannya.
+if(!hideProvider && !transfer && t!=='Tarik Tunai' && !loan){
+ order.splice(order.indexOf('amountWrap'),0,'providerRefWrap');
+}
+order.forEach(id=>{let el=$(id);if(el)form.appendChild(el)});
+if(game)toggleOtherGame();
+previewNet(true)
+}
+function normalizeCustomerHistoryName(v){return String(v||'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ')}
+function closeCustomerTransferHistory(){const modal=document.getElementById('amaCustomerTransferHistory');if(modal)modal.classList.remove('show')}
+function chooseCustomerTransferRecipient(index){
+ const choices=window.__amaCustomerTransferChoices||[],r=choices[index];if(!r)return;
+ if($('cust'))$('cust').value=r.customer||$('cust').value;
+ if(r.kind==='bank'){
+  if($('destBank'))$('destBank').value=r.destBank||'';
+  if($('destAccount'))$('destAccount').value=r.destAccount||'';
+  if($('destName'))$('destName').value=r.destName||'';
+ }else{
+  const fields={plnKind:'plnKind',plnMeter:'plnMeter',plnName:'plnName',vaBank:'vaBank',vaNumber:'vaNumber',vaOwner:'vaOwner',bpjsKind:'bpjsKind',bpjsNumber:'bpjsNumber',bpjsOwner:'bpjsOwner',mfKind:'mfKind',mfContract:'mfContract',mfOwner:'mfOwner',topProduct:'topProduct',topProvider:'topProvider',topTarget:'topTarget',gameProduct:'gameProduct',gameProvider:'gameProvider',gameId:'gameId',brizziNumber:'brizziNumber',ewKind:'ewKind',ewTarget:'ewTarget',ewOwner:'ewOwner'};
+  Object.entries(fields).forEach(([key,id])=>{const el=$(id);if(el&&r[key]!==undefined&&r[key]!==null){el.value=String(r[key]);if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===el.value))el.value=el.options[0]?.value||'';}});
+  if($('gameProvider')&&r.gameProvider&&!Array.from($('gameProvider').options).some(o=>o.value===r.gameProvider)){$('gameProvider').value='Lainnya';if($('gameProviderOther'))$('gameProviderOther').value=r.gameProvider;toggleOtherGame();}
+  if(typeof lookupEwalletOwner==='function'&&r.ewTarget)lookupEwalletOwner();
+ }
+ closeCustomerTransferHistory();if($('amount'))$('amount').focus();
+}
+function showCustomerTransferHistory(){
+ const customer=$('cust')?.value||'',query=normalizeCustomerHistoryName(customer),type=String($('type')?.value||'').trim();
+ let modal=document.getElementById('amaCustomerTransferHistory');
+ if(!modal){modal=document.createElement('div');modal.id='amaCustomerTransferHistory';modal.className='ama-history-backdrop';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.addEventListener('click',e=>{if(e.target===modal)closeCustomerTransferHistory()});document.body.appendChild(modal)}
+ if(query.length<2){modal.classList.remove('show');return}
+ const bankTypes=new Set(['Transfer Sesama Bank','Transfer Antarbank','Transfer Antar Bank']);
+ const paymentTypes=new Set(['PLN','Virtual Account','BPJS Kesehatan','Multifinance','Pulsa dan Paket Data','Voucher Game','BRIZZI','EWALLET']);
+ const isBank=bankTypes.has(type),isPayment=paymentTypes.has(type);
+ if(!isBank&&!isPayment){modal.classList.remove('show');return}
+ const fields=['plnKind','plnMeter','plnName','vaBank','vaNumber','vaOwner','bpjsKind','bpjsNumber','bpjsOwner','mfKind','mfContract','mfOwner','topProduct','topProvider','topTarget','gameProduct','gameProvider','gameId','brizziNumber','ewKind','ewTarget','ewOwner'];
+ // Semua riwayat (transfer bank dan pembayaran termasuk Virtual Account) bersumber dari transaksi pelanggan di db.tx.
+ // Pilihan duplikat disatukan berdasarkan data tujuan; data paling baru dipertahankan.
+ const found=(Array.isArray(db.tx)?db.tx:[]).filter(t=>String(t.type||'').trim()===type&&normalizeCustomerHistoryName(t.customer).includes(query));
+ // Deduplikasi berdasarkan identitas tujuan, bukan seluruh teks termasuk nama pemilik.
+ // Urutkan terbaru dahulu agar satu tujuan menyimpan nama/data dan tanggal paling baru.
+ const historyDateValue=t=>{const v=String(t.date||t.created_at||t.timestamp||'');const n=Date.parse(v);return Number.isFinite(n)?n:0};
+ const orderedFound=found.slice().sort((a,b)=>historyDateValue(b)-historyDateValue(a));
+ const unique=new Map();
+ orderedFound.forEach(t=>{
+  if(isBank){
+   const bank=normalizeRecipientBank(t.destBank),account=String(t.destAccount||'').trim().replace(/\s+/g,'');
+   if(!bank||!account)return;
+   const key=['BANK',bank,account].join('|');
+   if(!unique.has(key))unique.set(key,{kind:'bank',customer:t.customer,destBank:t.destBank,destAccount:t.destAccount,destName:t.destName,lastDate:t.date||t.created_at||''});
+  }else{
+   const data={};fields.forEach(k=>{if(t[k]!==undefined&&t[k]!==null)data[k]=t[k]});
+   if(!fields.some(k=>String(data[k]??'').trim()))return;
+   const norm=v=>String(v??'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ').replace(/[^\p{L}\p{N}]/gu,'');
+   let identity=[];
+   if(type==='Virtual Account')identity=['VA',norm(data.vaBank),norm(data.vaNumber)];
+   else if(type==='PLN')identity=['PLN',norm(data.plnKind),norm(data.plnMeter)];
+   else if(type==='BPJS Kesehatan')identity=['BPJS',norm(data.bpjsKind),norm(data.bpjsNumber)];
+   else if(type==='Multifinance')identity=['MF',norm(data.mfKind),norm(data.mfContract)];
+   else if(type==='Pulsa dan Paket Data')identity=['TOPUP',norm(data.topProvider),norm(data.topTarget)];
+   else if(type==='Voucher Game')identity=['GAME',norm(data.gameProduct),norm(data.gameProvider),norm(data.gameId)];
+   else if(type==='BRIZZI')identity=['BRIZZI',norm(data.brizziNumber)];
+   else if(type==='EWALLET')identity=['EWALLET',norm(data.ewKind),norm(data.ewTarget)];
+   const key=(identity.length>1&&identity.slice(1).some(Boolean)?identity:fields.map(k=>norm(data[k]))).join('|');
+   if(!unique.has(key))unique.set(key,{kind:'payment',customer:t.customer,...data,lastDate:t.date||t.created_at||''});
+  }
+ });
+ const choices=[...unique.values()];window.__amaCustomerTransferChoices=choices;
+ if(!choices.length){modal.classList.remove('show');return}
+ const title=isBank?'Riwayat Rekening Tujuan':'Riwayat Pembayaran';
+ const subtitle=isBank?'Pilih rekening yang pernah digunakan untuk transfer pelanggan ini.':'Pilih data pembayaran yang pernah digunakan pelanggan ini. Data akan diisikan ke formulir.';
+ const cards=choices.map((r,i)=>{let main='',sub='';if(r.kind==='bank'){main=`${esc(r.destBank)} — ${esc(r.destAccount)}`;sub=`Nama rekening: ${esc(r.destName)}`;}else{const labels={PLN:['ID Pelanggan',r.plnMeter,'Nama',r.plnName], 'Virtual Account':['Bank',r.vaBank,'Nomor VA',r.vaNumber,'Nama',r.vaOwner], 'BPJS Kesehatan':['Nomor BPJS',r.bpjsNumber,'Nama',r.bpjsOwner],Multifinance:['Jenis',r.mfKind,'Nomor Kontrak',r.mfContract,'Nama',r.mfOwner],'Pulsa dan Paket Data':['Produk',r.topProduct,'Provider',r.topProvider,'Nomor Tujuan',r.topTarget],'Voucher Game':['Produk',r.gameProduct,'Game',r.gameProvider,'ID Game',r.gameId],BRIZZI:['Nomor BRIZZI',r.brizziNumber],EWALLET:['Jenis',r.ewKind,'Nomor Tujuan',r.ewTarget,'Nama',r.ewOwner]};const a=labels[type]||[];main=esc(a.filter((v,j)=>j%2===1&&v).join(' • ')||type);sub=a.filter((v,j)=>j%2===0&&a[j+1]).map((v,j)=>`${v}: ${a[j*2+1]}`).join(' • ');sub=esc(sub);}return `<button type="button" class="ama-history-choice" onclick="chooseCustomerTransferRecipient(${i})"><div class="ama-history-bank">${main}</div><div class="ama-history-owner">${sub}</div><div class="ama-history-owner">Terakhir digunakan: ${esc(r.lastDate||'-')}</div></button>`}).join('');
+ modal.innerHTML=`<section class="ama-history-dialog"><h3 class="ama-history-title">${title}</h3><div class="ama-history-sub">Pelanggan: <b>${esc(customer)}</b><br>${subtitle}</div><div class="ama-history-list">${cards}</div><div class="ama-history-actions"><button type="button" class="secondary" onclick="closeCustomerTransferHistory()">Tutup</button></div></section>`;
+ modal.classList.add('show');
+}
+function normalizeRecipientBank(v){return String(v||'').trim().toLowerCase().replace(/\\s+/g,' ')}
+function lookupRecipient(){let bank=normalizeRecipientBank($('destBank')?.value),account=$('destAccount')?.value.trim();if(!bank||!account)return;let r=db.recipients.find(x=>normalizeRecipientBank(x.bank)===bank&&String(x.account).trim()===account);if(r)$('destName').value=r.name}
+function upsertRecipient(bank,account,name){bank=String(bank||'').trim();account=String(account||'').trim();name=String(name||'').trim();if(!bank||!account||!name)return false;let r=db.recipients.find(x=>normalizeRecipientBank(x.bank)===normalizeRecipientBank(bank)&&String(x.account).trim()===account);if(r){r.bank=bank;r.name=name}else db.recipients.push({bank,account,name});return true}
+function normalizeEwalletTarget(v){return String(v||'').trim().replace(/[^0-9a-z]/gi,'').replace(/^62/,'0')}
+function lookupEwalletOwner(resetOnChange=false){const kind=String($('ewKind')?.value||'').trim().toLowerCase(),target=normalizeEwalletTarget($('ewTarget')?.value),owner=$('ewOwner');if(!owner)return;const signature=kind+'|'+target;if(owner.dataset.autoOwner==='1'&&owner.dataset.lookupSignature!==signature){owner.value='';owner.dataset.autoOwner='';}if(!kind||!target)return;const txs=Array.isArray(db.tx)?db.tx:[];const match=txs.find(t=>String(t.type||'').toLowerCase().includes('ewallet')&&String(t.ewKind||'').trim().toLowerCase()===kind&&normalizeEwalletTarget(t.ewTarget)===target&&String(t.ewOwner||'').trim());if(match){owner.value=String(match.ewOwner).trim();owner.dataset.autoOwner='1';owner.dataset.lookupSignature=signature;}}
+function previewNet(resetOuter=true){if(!$('outer'))return;let amount=parseAmountValue($('amount').value)||0,type=$('type').value;if(resetOuter){let fee=tariffFor(type,amount);$('outer').value=fee}if(type==='Tarik Tunai')$('inner').value='0';let inner=type==='Tarik Tunai'?0:parseAmountValue($('inner').value),outer=parseAmountValue($('outer').value);$('net').value=money(outer-inner)}
+function tariffs(){frame('Database Tarif Admin Luar','Atur tarif pelanggan berdasarkan jenis layanan dan rentang nominal. Tarif ini menjadi saran otomatis, tetapi kasir tetap dapat mengubah Admin Luar saat transaksi.',`<div class="panel"><div class="notice">Tarif otomatis dipilih berdasarkan jenis layanan dan rentang nominal. Admin Luar tetap bisa diedit manual di formulir transaksi.</div><div class="form"><div class="field"><label>Jenis layanan tarif</label><select id="tarType">${types.map(t=>`<option>${t}</option>`).join('')}</select></div><div class="field"><label>Nominal minimum</label><input id="tarMin" type="text" inputmode="numeric" autocomplete="off" min="0" value="0"></div><div class="field"><label>Nominal maksimum</label><input id="tarMax" type="text" inputmode="numeric" autocomplete="off" min="0" value="999999999"></div><div class="field"><label>Tarif Admin Luar</label><input id="tarFee" type="text" inputmode="numeric" autocomplete="off" min="0" value="5000"></div></div><div class="actions"><button onclick="addTariff()">Tambah tarif</button></div></div><div class="panel" style="margin-top:13px"><h3>Daftar tarif tersimpan</h3><div class="tablewrap"><table><tr><th>Jenis layanan</th><th>Rentang nominal</th><th>Admin Luar</th><th>Aksi</th></tr>${db.tariffs.map((t,i)=>`<tr><td>${esc(t.type)}</td><td>${money(t.min)} – ${money(t.max)}</td><td>${money(t.fee)}</td><td><button class="secondary" onclick="editTariff(${i})">Edit</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada tarif.</td></tr>'}</table></div></div>`)}
+async function addTariff(){let type=$('tarType').value,min=parseAmountValue($('tarMin').value),max=parseAmountValue($('tarMax').value),fee=parseAmountValue($('tarFee').value);if(!type||!Number.isFinite(min)||!Number.isFinite(max)||!Number.isFinite(fee)||min<0||max<min||fee<0){alert('Periksa jenis layanan, rentang nominal, dan tarif.');return}try{await ownerCloudRpc('owner_upsert_tariff',{p_tariff_id:null,p_service_type:type,p_min_amount:min,p_max_amount:max,p_admin_fee:fee});tariffs();alert('Tarif berhasil disimpan ke Supabase.')}catch(e){alert('Tarif belum tersimpan: '+(e.message||e))}}
+async function editTariff(i){const t=db.tariffs[i];if(!t?.id){alert('Tarif ini belum memiliki ID cloud. Muat ulang data cloud sebelum mengedit.');return}const type=prompt('Jenis layanan:',t.type);if(type===null)return;const minText=prompt('Nominal minimum:',String(t.min));if(minText===null)return;const maxText=prompt('Nominal maksimum:',String(t.max));if(maxText===null)return;const feeText=prompt('Tarif Admin Luar:',String(t.fee));if(feeText===null)return;const min=Number(minText),max=Number(maxText),fee=Number(feeText);if(!type.trim()||!Number.isFinite(min)||!Number.isFinite(max)||!Number.isFinite(fee)||min<0||max<min||fee<0){alert('Periksa jenis layanan, rentang nominal, dan tarif.');return}try{await ownerCloudRpc('owner_upsert_tariff',{p_tariff_id:t.id,p_service_type:type.trim(),p_min_amount:min,p_max_amount:max,p_admin_fee:fee});tariffs();alert('Tarif berhasil diperbarui di Supabase.')}catch(e){alert('Perubahan tarif belum tersimpan: '+(e.message||e))}}
+// Proteksi transaksi ganda pada perangkat/browser yang sama: nama rekening tujuan + nominal dalam 5 detik.
+const amaMartDuplicateGuardMemory=new Map();
+function amaMartDuplicateAttempt(destName,amount){
+ const name=String(destName||'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+ if(!name||!Number.isFinite(Number(amount))||Number(amount)<=0)return false;
+ const signature=name+'|'+String(Number(amount)),now=Date.now();
+ for(const [sig,stamp] of amaMartDuplicateGuardMemory.entries())if(!Number.isFinite(Number(stamp))||now-Number(stamp)>5000||now<Number(stamp))amaMartDuplicateGuardMemory.delete(sig);
+ if(amaMartDuplicateGuardMemory.has(signature)&&now-Number(amaMartDuplicateGuardMemory.get(signature))<=5000)return true;
+ amaMartDuplicateGuardMemory.set(signature,now);return false;
+}
+async function saveTx(){
+let printDirect=true; // Cetak bukti penerimaan saat transaksi tersimpan; status tetap PROCESSING
+let type=$('type').value,amount=parseAmountValue($('amount').value),outer=parseAmountValue($('outer').value),inner=parseAmountValue($('inner').value),
+customer=$('cust').value.trim(),phone=$('phone').value.trim(),date=$('date').value,
+gesek=type==='Jasa Gesek ATM',tarik=type==='Tarik Tunai',pln=type==='PLN',va=type==='Virtual Account',bpjs=type==='BPJS Kesehatan',mf=type==='Multifinance',pulsa=type==='Pulsa dan Paket Data',game=type==='Voucher Game',brizzi=type==='BRIZZI',ew=type==='EWALLET',
+transfer=['Transfer Sesama Bank','Transfer Antarbank','Transfer Luar Negeri'].includes(type),
+loan=type==='Setor Pinjaman',destinationRequired=transfer||loan,source=$('source').value,net=outer-inner,
+destBank=$('destBank').value.trim(),destAccount=$('destAccount').value.trim(),destName=$('destName').value.trim(),
+plnKind=pln?$('plnKind').value:'',plnMeter=pln?$('plnMeter').value.trim():'',plnName=pln?$('plnName').value.trim():'',
+vaBank=va?$('vaBank').value.trim():'',vaNumber=va?$('vaNumber').value.trim():'',vaOwner=va?$('vaOwner').value.trim():'',
+bpjsKind=bpjs?$('bpjsKind').value:'',bpjsNumber=bpjs?$('bpjsNumber').value.trim():'',bpjsOwner=bpjs?$('bpjsOwner').value.trim():'',
+mfKind=mf?$('mfKind').value:'',mfContract=mf?$('mfContract').value.trim():'',mfOwner=mf?$('mfOwner').value.trim():'',topProduct=pulsa?$('topProduct').value:'',topProvider=pulsa?$('topProvider').value:'',topTarget=pulsa?$('topTarget').value.trim():'',gameProduct=game?$('gameProduct').value:'',gameProvider=game?($('gameProvider').value==='Lainnya'?$('gameProviderOther').value.trim():$('gameProvider').value):'',gameId=game?$('gameId').value.trim():'',brizziNumber=brizzi?$('brizziNumber').value.trim():'',ewKind=ew?$('ewKind').value:'',ewTarget=ew?$('ewTarget').value.trim():'',ewOwner=ew?$('ewOwner').value.trim():'';
+if(tarik){inner=0;$('inner').value='0';net=outer;}
+if(!date||(gesek?outer<=0:amount<=0)||outer<0||inner<0||net<0){alert('Periksa tanggal dan Admin Luar. Untuk jasa gesek, Admin Luar harus lebih dari 0. Keuntungan bersih tidak boleh negatif.');return}
+if(!customer){alert('Nama pelanggan AMA MART perlu diisi.');return}
+if(pln&&(!plnKind||!plnMeter||!plnName)){alert('Lengkapi jenis layanan, Nomor Meter / ID Pelanggan, dan Nama Pelanggan PLN.');return}
+if(va&&(!vaBank||!vaNumber||!vaOwner)){alert('Lengkapi Nama Bank, Nomor Virtual Account, dan Nama Pemilik Virtual Account.');return}
+if(bpjs&&(!bpjsKind||!bpjsNumber||!bpjsOwner)){alert('Lengkapi Jenis Layanan, Nomor BPJS, dan Nama Pemilik BPJS.');return}
+if(mf&&(!mfKind||!mfContract||!mfOwner)){alert('Lengkapi Jenis Cicilan, Nomor Kontrak, dan Nama Pemilik Tagihan.');return}
+if(pulsa&&(!topProduct||!topProvider||!topTarget)){alert('Lengkapi Jenis Produk, Provider, dan Nomor HP Tujuan.');return}
+if(game&&(!gameProduct||!gameProvider||!gameId)){alert('Lengkapi Jenis Produk, Provider / Game, dan ID Game / User ID.');return}
+if(brizzi&&!brizziNumber){alert('Nomor Kartu BRIZZI perlu diisi.');return}
+if(ew&&(!ewKind||!ewTarget||!ewOwner)){alert('Lengkapi Jenis E-Wallet, Nomor Tujuan, dan Nama Pemilik E-Wallet.');return}
+if(destinationRequired&&(!destBank||!destAccount||!destName)){alert('Lengkapi data bank, nomor rekening, dan nama penerima/pemilik pinjaman.');return}
+if(type==='Transfer Luar Negeri'&&!$('destAddress').value.trim()){alert('Alamat tujuan luar negeri perlu diisi.');return}
+let bank=db.banks.find(b=>b.name===source);
+if(tarik&&!bank){alert('Pilih rekening bank penerima dana Tarik Tunai.');return}
+if(!tarik&&!gesek&&(!bank||bank.balance<amount+inner)){alert('Saldo sumber tidak mencukupi untuk nominal transaksi ditambah Admin Dalam.');return}
+let ref='AMA-'+String(db.next||1).padStart(5,'0');
+let tx={ref,time:clock(),providerRef:$('providerRef')?.value.trim()||'',date,type,serviceKind:plnKind||bpjsKind,plnMeter,plnName,vaBank,vaNumber,vaOwner,bpjsNumber,bpjsOwner,mfKind,mfContract,mfOwner,topProduct,topProvider,topTarget,gameProduct,gameProvider,gameId,brizziNumber,ewKind,ewTarget,ewOwner,customer,phone,amount,outer,inner,net,source:gesek?'Kartu pelanggan':source,senderBank:(bank?.accountHolder||''),senderName:(bank?.accountHolder||''),destBank,destAccount,destName,destAddress:$('destAddress')?.value.trim()||'',status:'BERHASIL',processingStatus:'PROCESSING'};
+// Transaksi offline disimpan sebagai antrean lokal; saldo resmi tidak berubah sampai server memvalidasi.
+// Proteksi transaksi ganda dilakukan secara otoritatif oleh Supabase (lintas perangkat).
+const btn=document.querySelector('#txModal .tx-action-buttons button');if(btn?.disabled){return}if(btn)btn.disabled=true;
+let serverCommitted=false;
+try{
+ const basePayload={...tx,type,date,amount,outer,inner,customer,phone,source:tx.source,cashier_name:window.amaMartCloud.profile?.full_name||'Owner'};
+ const fingerprintPayload={...basePayload};delete fingerprintPayload.ref;delete fingerprintPayload.time;
+ const fingerprint=JSON.stringify(fingerprintPayload);
+ const onlineCloud=amaFullOnlineRequireCloud();
+ const persistentKey=amaFullOnlineKey('digital',fingerprint);
+ window.__amaPendingDigitalKey=persistentKey;window.__amaPendingDigitalFingerprint=fingerprint;
+ const payload={...basePayload,idempotency_key:persistentKey};
+ const {data:result,error}=await onlineCloud.client.rpc('post_digital_transaction',{p_tx:payload});
+ if(error)throw error;
+ if(!result?.ok||!result?.transaction_id)throw new Error('Server belum memberikan konfirmasi dan ID transaksi yang valid.');
+ // ID dan nomor referensi dari server menjadi sumber kebenaran; ref lokal browser tidak dipakai.
+ serverCommitted=true;
+ const serverTxId=String(result.transaction_id);
+ await amaMartRefreshDigital();
+ let saved=(db.tx||[]).find(x=>String(x.cloudId)===serverTxId);
+ if(!saved)throw new Error('Transaksi sudah diterima Supabase (ID: '+serverTxId+'), tetapi belum muncul setelah sinkronisasi. Jangan buat transaksi baru. Muat ulang data dan periksa Riwayat Transaksi.');
+ if(tarik){
+  const {data:processed,error:processError}=await window.amaMartCloud.client.rpc('mark_digital_transaction_processed',{p_transaction_id:serverTxId});
+  if(processError)throw new Error('Transaksi Tarik Tunai sudah tersimpan, tetapi penyelesaian otomatis belum berhasil: '+(processError.message||processError)+'. Jangan proses ulang; periksa riwayat transaksi.');
+  if(processed!==true&&processed!==false)throw new Error('Transaksi Tarik Tunai sudah tersimpan, tetapi respons penyelesaian otomatis tidak valid. Jangan proses ulang; periksa riwayat transaksi.');
+  await amaMartRefreshDigital();
+  saved=(db.tx||[]).find(x=>String(x.cloudId)===serverTxId);
+  if(!saved||saved.processingStatus!=='BERHASIL')throw new Error('Transaksi Tarik Tunai tersimpan, tetapi status Berhasil belum terkonfirmasi. Jangan proses ulang; periksa riwayat transaksi.');
+ }
+ amaFullOnlineClearKey('digital',fingerprint);
+ window.__amaPendingDigitalKey=null;window.__amaPendingDigitalFingerprint=null;
+ closeTxModal();digital();if(printDirect)printReceipt(saved,true);
+ alert(tarik?'Transaksi Tarik Tunai berhasil dan langsung berstatus BERHASIL. Saldo rekening tujuan bertambah, kas operasional berkurang, dan keuntungan Admin Luar dicatat otomatis. Tidak perlu verifikasi Processing.':(result.duplicate?'Permintaan ini merupakan pengulangan yang aman. Data transaksi lama berhasil ditemukan dan tidak dibuat sebagai transaksi baru.':'Transaksi berhasil disimpan. Struk BERHASIL akan dicetak sebagai bukti untuk pelanggan. Status riwayat tetap PROCESSING sampai transaksi diselesaikan dan dikonfirmasi Owner.'));
+}catch(e){console.error('AMA MART transaksi digital cloud gagal',e);const msg=serverCommitted?'Transaksi sudah diterima Supabase, tetapi tahap sinkronisasi/penyelesaian belum tuntas. Jangan buat transaksi baru. Gunakan tombol muat ulang data dan periksa Riwayat Transaksi.\n\n':'Transaksi belum dikonfirmasi tersimpan di Supabase. Periksa riwayat sebelum mencoba ulang; aplikasi Full Online tidak menyimpan transaksi saat offline.\n\n';alert(msg+(e.message||String(e)));}
+finally{if(btn)btn.disabled=false}
+return
+}
+function balances(){frame('Saldo Bank & Kas','Kelola saldo modal masing-masing rekening dan uang tunai operasional.',`<div class="grid cards"><div class="card"><div class="label">Total saldo bank</div><div class="metric">${money(db.banks.reduce((s,b)=>s+b.balance,0))}</div></div><div class="card"><div class="label">Uang tunai operasional</div><div class="metric">${money(db.cash)}</div></div><div class="card"><div class="label">Saldo keuntungan admin</div><div class="metric green">${money(db.profit)}</div></div><div class="card"><div class="label">Total admin bersih tersimpan</div><div class="metric">${money(profitSum(digitalTx()))}</div></div></div><div class="panel" style="margin-top:13px"><h3>Tambah rekening modal</h3><div class="form"><div class="field"><label>Nama rekening / bank</label><input id="bname" placeholder="Contoh: BRI Operasional"></div><div class="field"><label>Nama Pemilik Rekening</label><input id="bholder" placeholder="Nama sesuai rekening"></div><div class="field"><label>Saldo awal</label><input id="bvalue" type="text" inputmode="numeric" autocomplete="off" value="0"></div></div><div class="actions"><button onclick="addBank()">Tambah rekening</button><button class="secondary" onclick="cashAdjust()">Koreksi uang tunai</button><button class="secondary" onclick="profitAdjust()">Koreksi saldo keuntungan</button></div></div><div class="panel" style="margin-top:13px"><h3>Daftar saldo bank</h3><div class="tablewrap"><table><tr><th>Rekening</th><th>Nama Pemilik Rekening</th><th class="num">Saldo</th><th>Aksi</th></tr>${db.banks.map((b,i)=>`<tr><td>${esc(b.name)}</td><td>${esc(b.accountHolder||'—')}</td><td class="num">${money(b.balance)}</td><td><button class="secondary" onclick="editBankHolder(${i})">Ubah nama pemilik</button> <button class="secondary" onclick="adjustBank(${i})">Koreksi saldo</button> <button class="danger" onclick="removeBank(${i})">Hapus</button></td></tr>`).join('')}</table></div></div>${bankMutationPanel()}<div class="notice" style="margin-top:12px">Mutasi rekening dicatat otomatis oleh Supabase. Pilih rekening pada bagian Mutasi Bank untuk melihat riwayatnya.</div>`)}
+function selectBankMutation(id){selectedBankMutationId=id||null;mutationFrom='';mutationTo='';balances()}
+function bankMutationPanel(){const b=db.banks.find(x=>String(x.id)===String(selectedBankMutationId));const options=db.banks.map(x=>`<option value="${esc(x.id)}" ${b&&String(x.id)===String(b.id)?'selected':''}>${esc(x.name)}${x.accountHolder?' — '+esc(x.accountHolder):''}</option>`).join('');if(!b)return `<div class="panel" id="bankMutationPanel" style="margin-top:13px"><h3 style="margin-top:0">Mutasi Bank</h3><div class="field" style="max-width:520px"><label>Pilih rekening bank</label><select id="mutationBankSelect" onchange="selectBankMutation(this.value)"><option value="">Pilih rekening untuk melihat mutasi</option>${options}</select></div><div class="small muted" style="margin-top:8px">Pilih salah satu rekening untuk menampilkan riwayat mutasinya.</div></div>`;const rows=db.bankMutations.filter(x=>String(x.bank_account_id)===String(selectedBankMutationId)&&(!mutationFrom||String(x.created_at||'').slice(0,10)>=mutationFrom)&&(!mutationTo||String(x.created_at||'').slice(0,10)<=mutationTo)).sort((a,z)=>String(z.created_at).localeCompare(String(a.created_at)));const incoming=rows.filter(x=>x.direction==='MASUK').reduce((n,x)=>n+x.amount,0),outgoing=rows.filter(x=>x.direction==='KELUAR').reduce((n,x)=>n+x.amount,0);return `<div class="panel" id="bankMutationPanel" style="margin-top:13px"><h3 style="margin-top:0">Mutasi Bank</h3><div class="field" style="max-width:520px"><label>Pilih rekening bank</label><select id="mutationBankSelect" onchange="selectBankMutation(this.value)"><option value="">Pilih rekening untuk melihat mutasi</option>${options}</select></div><div style="margin-top:12px"><div><h3 style="margin:0">Mutasi Rekening: ${esc(b.name)}</h3><div class="small muted">${esc(b.accountHolder||'')}</div></div></div><div class="grid cards" style="margin-top:12px"><div class="card"><div class="label">Total uang masuk</div><div class="metric green">${money(incoming)}</div></div><div class="card"><div class="label">Total uang keluar</div><div class="metric">${money(outgoing)}</div></div><div class="card"><div class="label">Jumlah mutasi</div><div class="metric">${rows.length}</div></div></div><div class="form" style="margin-top:12px"><div class="field"><label>Dari tanggal</label><input type="date" id="mutationFrom" value="${esc(mutationFrom)}" onchange="mutationFrom=this.value;balances()"></div><div class="field"><label>Sampai tanggal</label><input type="date" id="mutationTo" value="${esc(mutationTo)}" onchange="mutationTo=this.value;balances()"></div></div><div class="actions"><button class="secondary" onclick="exportBankMutations()">Export Mutasi CSV</button><button class="secondary" onclick="mutationFrom='';mutationTo='';balances()">Reset Filter</button></div><div class="tablewrap"><table><tr><th>Tanggal & Jam</th><th>Keterangan</th><th>Arah</th><th class="num">Nominal</th><th class="num">Saldo Sebelum</th><th class="num">Saldo Sesudah</th></tr>${rows.map(x=>`<tr><td>${esc(new Date(x.created_at).toLocaleString('id-ID'))}</td><td>${esc(x.description||x.event_type||'Perubahan saldo')}</td><td><b style="color:${x.direction==='MASUK'?'#16834c':'#b34b4b'}">${esc(x.direction||'—')}</b></td><td class="num">${money(x.amount)}</td><td class="num">${money(x.balance_before)}</td><td class="num">${money(x.balance_after)}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada mutasi pada periode ini.</td></tr>'}</table></div><div class="small muted" style="margin-top:8px">Mutasi ditampilkan sesuai rekening dan periode tanggal yang dipilih.</div></div>`}
+function exportBankMutations(){const b=db.banks.find(x=>x.id===selectedBankMutationId);if(!b)return;const rows=db.bankMutations.filter(x=>x.bank_account_id===selectedBankMutationId&&(!mutationFrom||String(x.created_at||'').slice(0,10)>=mutationFrom)&&(!mutationTo||String(x.created_at||'').slice(0,10)<=mutationTo)).sort((a,z)=>String(a.created_at).localeCompare(String(z.created_at)));downloadCSV('mutasi_'+b.name.replace(/[^a-z0-9_-]/gi,'_')+'.csv',[['Tanggal','Rekening','Keterangan','Arah','Nominal','Saldo Sebelum','Saldo Sesudah'],...rows.map(x=>[x.created_at,b.name,x.description||x.event_type,x.direction,x.amount,x.balance_before,x.balance_after])])}
+async function ownerCloudRpc(name,args){const c=window.amaMartCloud;if(!c?.ready||!c.client||c.profile?.role!=='owner')throw new Error('Login Owner Supabase Digital diperlukan.');const {data,error}=await c.client.rpc(name,args);if(error)throw error;if(data?.ok===false)throw new Error(data.message||'Server menolak perubahan.');await amaMartRefreshDigital();if(window.amaMartCloudSyncUI)await window.amaMartCloudSyncUI();return data}
+async function addBank(){const n=$('bname').value.trim(),h=$('bholder').value.trim(),v=parseAmountValue($('bvalue').value);if(!n||!h||!Number.isFinite(v)||v<0){alert('Nama rekening, nama pemilik, dan saldo awal harus valid.');return}try{await ownerCloudRpc('owner_upsert_bank_account',{p_name:n,p_initial_balance:v,p_account_holder:h});$('bname').value='';$('bholder').value='';$('bvalue').value='0';balances();alert('Rekening dan nama pemilik berhasil disimpan ke Supabase Digital.')}catch(e){alert('Rekening belum disimpan: '+(e.message||e))}}
+async function editBankHolder(i){const b=db.banks[i];if(!b?.id){alert('Rekening cloud tidak ditemukan. Muat ulang data cloud.');return}const h=prompt('Nama Pemilik Rekening untuk '+b.name,b.accountHolder||'');if(h===null)return;if(!h.trim()){alert('Nama pemilik rekening tidak boleh kosong.');return}try{await ownerCloudRpc('owner_set_bank_account_holder',{p_bank_id:b.id,p_account_holder:h.trim()});balances();alert('Nama pemilik rekening berhasil diperbarui.')}catch(e){alert('Nama pemilik belum berhasil diperbarui: '+(e.message||e))}}
+async function adjustBank(i){const b=db.banks[i];if(!b)return;if(!b.id){alert('Rekening ini belum memiliki ID cloud. Muat ulang data cloud dan coba lagi.');return}const v=prompt('Masukkan saldo terbaru rekening '+b.name,b.balance);if(v===null)return;const amount=Number(v);if(!Number.isFinite(amount)||amount<0){alert('Saldo harus berupa angka 0 atau lebih.');return}try{await ownerCloudRpc('owner_set_bank_balance',{p_bank_id:b.id,p_balance:amount});balances();alert('Saldo rekening berhasil diperbarui di cloud.')}catch(e){alert('Koreksi saldo gagal: '+(e.message||e))}}
+async function removeBank(i){const b=db.banks[i];if(!b)return;if(!confirm('Nonaktifkan rekening '+b.name+'? Riwayat transaksi lama tetap tersimpan.'))return;if(!b.id){alert('Rekening ini belum memiliki ID cloud.');return}try{await ownerCloudRpc('owner_deactivate_bank_account',{p_bank_id:b.id});balances();alert('Rekening berhasil dinonaktifkan.')}catch(e){alert('Rekening belum dinonaktifkan: '+(e.message||e))}}
+async function cashAdjust(){const v=prompt('Masukkan uang tunai operasional yang benar:',db.cash);if(v===null)return;const amount=Number(v);if(!Number.isFinite(amount)||amount<0){alert('Saldo kas harus berupa angka 0 atau lebih.');return}try{await ownerCloudRpc('owner_set_financial_balance',{p_balance_type:'cash',p_balance:amount});balances();alert('Saldo kas berhasil diperbarui di cloud.')}catch(e){alert('Koreksi kas gagal: '+(e.message||e))}}
+async function profitAdjust(){const v=prompt('Masukkan saldo keuntungan admin yang benar:',db.profit);if(v===null)return;const amount=Number(v);if(!Number.isFinite(amount)||amount<0){alert('Saldo keuntungan harus berupa angka 0 atau lebih.');return}try{await ownerCloudRpc('owner_set_financial_balance',{p_balance_type:'profit',p_balance:amount});balances();alert('Saldo keuntungan berhasil diperbarui di cloud.')}catch(e){alert('Koreksi keuntungan gagal: '+(e.message||e))}}
+function customerRank(rows){let m={};rows.forEach(t=>{let k=t.customer||'Tanpa nama';m[k]=m[k]||{name:k,count:0,amount:0,admin:0};m[k].count++;m[k].amount+=+t.amount||0;m[k].admin+=+t.outer||0});return Object.values(m).sort((a,b)=>b.admin-a.admin||b.count-a.count||b.amount-a.amount)}
+function customers(){let p=window.customerPeriod||'Bulan ini',rows=digitalTx().filter(t=>periodFilter(t,p)),rank=customerRank(rows);frame('Database Pelanggan & Loyalitas','Peringkat utama berdasarkan akumulasi Admin Luar yang dibayarkan pelanggan.',`<div class="panel"><div class="actions" style="margin-top:0"><label>Periode peringkat</label><select onchange="window.customerPeriod=this.value;customers()"><option ${p==='Hari ini'?'selected':''}>Hari ini</option><option ${p==='Bulan ini'?'selected':''}>Bulan ini</option><option ${p==='Bulan lalu'?'selected':''}>Bulan lalu</option><option ${p==='Tahun ini'?'selected':''}>Tahun ini</option></select></div><div class="tablewrap" style="margin-top:12px"><table><tr><th>Peringkat</th><th>Nama pelanggan</th><th>Nomor HP</th><th class="num">Jumlah transaksi</th><th class="num">Total nominal</th><th class="num">Total Admin Luar</th></tr>${rank.map((c,i)=>{let d=db.customers.find(x=>x.name===c.name);return `<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(d?.phone||'-')}</td><td class="num">${c.count}</td><td class="num">${money(c.amount)}</td><td class="num"><b>${money(c.admin)}</b></td></tr>`}).join('')||'<tr><td colspan="6">Belum ada transaksi dalam periode ini.</td></tr>'}</table></div><div class="small muted" style="margin-top:9px">Urutan: total Admin Luar terbesar, lalu jumlah transaksi, lalu nominal transaksi. Admin Dalam tidak dihitung sebagai kontribusi pelanggan.</div></div><div class="panel" style="margin-top:13px"><h3>Daftar pelanggan tersimpan</h3><div class="tablewrap"><table><tr><th>Nama</th><th>Nomor HP</th><th>Tanggal bergabung</th><th>Aksi</th></tr>${db.customers.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'-')}</td><td>${esc(c.joined||'-')}</td><td><button class="secondary" onclick="editCustomer(${i})">Edit</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada pelanggan.</td></tr>'}</table></div></div><div class="notice" style="margin-top:12px">Gunakan data pelanggan seperlunya dan dengan sepengetahuan pelanggan. Jangan menyimpan data sensitif kartu atau rekening yang tidak diperlukan.</div>`)}async function editCustomer(i){let c=db.customers[i];if(!c?.id){alert('Data pelanggan ini belum memiliki ID cloud. Muat ulang data cloud sebelum mengedit.');return}let n=prompt('Nama pelanggan:',c.name);if(n===null)return;let p=prompt('Nomor HP:',c.phone||'');if(p===null)return;n=n.trim();p=p.trim();if(!n){alert('Nama pelanggan tidak boleh kosong.');return}try{await ownerCloudRpc('owner_update_customer',{p_customer_id:c.id,p_name:n,p_phone:p||null});customers();alert('Data pelanggan berhasil diperbarui di Supabase.')}catch(e){alert('Data pelanggan belum berhasil diperbarui: '+(e.message||e))}}
+function recipients(){frame('Database Bank & Penerima','Kelola daftar penerima transfer. Data tersimpan di Supabase dan dapat digunakan bersama dari kedua laptop.',`<div class="notice">Data penerima dibaca dan disimpan melalui cloud. Import dan Export mendukung file Excel (.xlsx) dengan tiga kolom: Nama Bank, Nomor Rekening, dan Nama Penerima. Nomor rekening dipertahankan sebagai teks agar angka nol di depan tidak hilang. File CSV lama tetap dapat diimpor.</div><div class="panel"><h3>Tambah penerima manual</h3><div class="form"><div class="field"><label>Nama bank</label><input id="rbank" placeholder="Contoh: BRI"></div><div class="field"><label>Nomor rekening</label><input id="racc" inputmode="numeric"></div><div class="field"><label>Nama penerima</label><input id="rname"></div></div><div class="actions"><button onclick="addRecipient()">Simpan penerima</button><button class="secondary" onclick="downloadTemplate()">Unduh Template Excel</button><button class="secondary" onclick="exportRecipients()">Export Excel (.xlsx)</button><label class="secondary" style="padding:10px 13px;border-radius:8px;cursor:pointer;color:var(--g);font-weight:bold">Import Excel (.xlsx)<input type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none" onchange="importRecipients(this)"></label></div></div><div class="panel" style="margin-top:13px"><h3>Data penerima tersimpan (${db.recipients.length})</h3><div class="tablewrap"><table><tr><th>Bank</th><th>Nomor rekening</th><th>Nama penerima</th><th>Aksi</th></tr>${db.recipients.map((r,i)=>`<tr><td>${esc(r.bank)}</td><td>${esc(r.account)}</td><td>${esc(r.name)}</td><td><button class="secondary" onclick="editRecipient(${i})">Edit</button> <button class="danger" onclick="deleteRecipient(${i})">Hapus</button></td></tr>`).join('')||'<tr><td colspan="4">Belum ada penerima.</td></tr>'}</table></div></div>`)}async function addRecipient(){let bank=$('rbank').value.trim(),account=$('racc').value.trim(),name=$('rname').value.trim();if(!bank||!account||!name){alert('Lengkapi semua kolom');return}let old=db.recipients.find(r=>normalizeRecipientBank(r.bank)===normalizeRecipientBank(bank)&&String(r.account).trim()===account);if(old&&!confirm('Penerima sudah ada. Perbarui data penerima tersebut?'))return;try{await ownerCloudRpc('owner_upsert_recipient',{p_recipient_id:old?.id||null,p_bank_name:bank,p_account_number:account,p_name:name});recipients();alert('Data penerima berhasil disimpan ke cloud.')}catch(e){alert('Data penerima belum tersimpan: '+(e.message||e))}}async function editRecipient(i){let r=db.recipients[i];if(!r?.id){alert('Data penerima belum memiliki ID cloud. Muat ulang data cloud.');return}let b=prompt('Nama bank:',r.bank);if(b===null)return;let a=prompt('Nomor rekening:',r.account);if(a===null)return;let n=prompt('Nama penerima:',r.name);if(n===null)return;if(!b.trim()||!a.trim()||!n.trim()){alert('Semua kolom wajib diisi.');return}try{await ownerCloudRpc('owner_upsert_recipient',{p_recipient_id:r.id,p_bank_name:b.trim(),p_account_number:a.trim(),p_name:n.trim()});recipients();alert('Data penerima berhasil diperbarui di cloud.')}catch(e){alert('Perubahan belum tersimpan: '+(e.message||e))}}async function deleteRecipient(i){let r=db.recipients[i];if(!r?.id){alert('Data penerima belum memiliki ID cloud.');return}if(!confirm('Hapus penerima '+r.name+' dari database cloud?'))return;try{await ownerCloudRpc('owner_delete_recipient',{p_recipient_id:r.id});recipients();alert('Data penerima berhasil dihapus dari cloud.')}catch(e){alert('Data penerima belum dihapus: '+(e.message||e))}}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}function downloadCSV(name,rows){let content='\ufeff'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}function xlsxEsc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function xlsxCrc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function xlsxZip(files){const enc=new TextEncoder(),parts=[],central=[];let offset=0;const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];for(const f of files){const name=enc.encode(f.name),data=enc.encode(f.data),crc=xlsxCrc32(data);const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);parts.push(local);central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]));offset+=local.length}const centralSize=central.reduce((n,b)=>n+b.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function exportRecipients(){const rows=[['Nama Bank','Nomor Rekening','Nama Penerima'],...db.recipients.map(r=>[r.bank,r.account,r.name])];const letters=['A','B','C'];const sheetRows=rows.map((row,ri)=>`<row r="${ri+1}">${row.map((v,ci)=>`<c r="${letters[ci]}${ri+1}" t="inlineStr"${ri===0?' s="1"':''}><is><t xml:space="preserve">${xlsxEsc(v)}</t></is></c>`).join('')}</row>`).join('');const files=[
+{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+{name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+{name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Database Penerima" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+{name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+{name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF126B4E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>'},
+{name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:C${rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="20" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/><col min="3" max="3" width="34" customWidth="1"/></cols><sheetData>${sheetRows}</sheetData><autoFilter ref="A1:C${rows.length}"/></worksheet>`}
+];const blob=xlsxZip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='database_penerima_ama_mart.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}function downloadTemplate(){const rows=[['Nama Bank','Nomor Rekening','Nama Penerima'],['BRI','001234567890','Contoh Nama']];const letters=['A','B','C'];const sheetRows=rows.map((row,ri)=>`<row r="${ri+1}">${row.map((v,ci)=>`<c r="${letters[ci]}${ri+1}" t="inlineStr"${ri===0?' s="1"':''}><is><t xml:space="preserve">${xlsxEsc(v)}</t></is></c>`).join('')}</row>`).join('');const files=[
+{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+{name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+{name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Template Penerima" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+{name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+{name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF126B4E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>'},
+{name:'xl/worksheets/sheet1.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:C${rows.length}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="20" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/><col min="3" max="3" width="34" customWidth="1"/></cols><sheetData>${sheetRows}</sheetData><autoFilter ref="A1:C${rows.length}"/></worksheet>`}
+];const blob=xlsxZip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='template_database_penerima_ama_mart.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function parseCSV(text){let rows=[],row=[],v='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else{if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}}if(v.length||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows}
+async function parseXLSXFile(file){if(typeof DecompressionStream==='undefined')throw new Error('Browser ini belum mendukung pembacaan Excel langsung. Gunakan Chrome atau Edge versi terbaru.');const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let eocd=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65558);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw new Error('Struktur file Excel (.xlsx) tidak valid.');const count=view.getUint16(eocd+10,true),cdOffset=view.getUint32(eocd+16,true),dec=new TextDecoder('utf-8');let pos=cdOffset,entries={};for(let i=0;i<count;i++){if(view.getUint32(pos,true)!==0x02014b50)throw new Error('Daftar isi Excel tidak valid.');const method=view.getUint16(pos+10,true),csize=view.getUint32(pos+20,true),nlen=view.getUint16(pos+28,true),elen=view.getUint16(pos+30,true),clen=view.getUint16(pos+32,true),lo=view.getUint32(pos+42,true),name=dec.decode(bytes.slice(pos+46,pos+46+nlen));entries[name]={method,csize,lo};pos+=46+nlen+elen+clen}async function readEntry(name){let e=entries[name];if(!e)return null;let p=e.lo;if(view.getUint32(p,true)!==0x04034b50)throw new Error('Data Excel rusak pada '+name);let nl=view.getUint16(p+26,true),el=view.getUint16(p+28,true),start=p+30+nl+el,raw=bytes.slice(start,start+e.csize);if(e.method===0)return dec.decode(raw);if(e.method===8){let ds=new DecompressionStream('deflate-raw'),stream=new Blob([raw]).stream().pipeThrough(ds);return await new Response(stream).text()}throw new Error('Metode kompresi Excel belum didukung.')}const sharedXml=await readEntry('xl/sharedStrings.xml'),shared=[];if(sharedXml){const doc=new DOMParser().parseFromString(sharedXml,'application/xml');for(const si of [...doc.getElementsByTagName('si')])shared.push([...si.getElementsByTagName('t')].map(t=>t.textContent||'').join(''))}let sheetName=Object.keys(entries).find(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n));if(!sheetName)throw new Error('Lembar kerja tidak ditemukan dalam file Excel.');const xml=await readEntry(sheetName),doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Isi lembar Excel tidak dapat dibaca.');const out=[];for(const rowEl of [...doc.getElementsByTagName('row')]){let row=[];for(const cell of [...rowEl.getElementsByTagName('c')]){const ref=cell.getAttribute('r')||'A1',col=(ref.match(/[A-Z]+/)||['A'])[0];let idx=0;for(const ch of col)idx=idx*26+ch.charCodeAt(0)-64;idx--;let value='';const type=cell.getAttribute('t'),v=cell.getElementsByTagName('v')[0];if(type==='inlineStr')value=[...cell.getElementsByTagName('t')].map(t=>t.textContent||'').join('');else if(type==='s')value=shared[Number(v?.textContent)]??'';else if(type==='str')value=v?.textContent||'';else value=v?.textContent||'';row[idx]=String(value)}out.push(row.map(x=>x??''))}return out}
+async function importRecipients(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ let progress=null;
+ const showProgress=(done,total,failed)=>{if(!progress){progress=document.createElement('div');progress.id='recipientImportProgress';progress.style.cssText='position:fixed;inset:0;z-index:5000;background:rgba(10,25,20,.58);display:flex;align-items:center;justify-content:center;padding:16px';progress.innerHTML='<div style="background:#fff;border-radius:14px;padding:22px;width:min(460px,100%);box-shadow:0 15px 50px #0003"><h3 style="margin:0 0 10px;color:#126b4e">Import database penerima</h3><div id="recipientImportText" style="font-size:13px;margin-bottom:12px">Menyiapkan data…</div><div style="height:10px;background:#edf2ef;border-radius:20px;overflow:hidden"><div id="recipientImportBar" style="height:100%;width:0;background:#269b78;transition:width .15s"></div></div><div id="recipientImportCount" class="small muted" style="margin-top:9px"></div><div class="small muted" style="margin-top:12px">Jangan tutup halaman sampai proses selesai.</div></div>';document.body.appendChild(progress)}
+  const pct=total?Math.min(100,Math.round(done/total*100)):0;
+  const t=document.getElementById('recipientImportText'),b=document.getElementById('recipientImportBar'),c=document.getElementById('recipientImportCount');
+  if(t)t.textContent=done>=total?'Penyimpanan selesai, memperbarui tampilan…':`Menyimpan data ke cloud… ${pct}%`;
+  if(b)b.style.width=pct+'%';
+  if(c)c.textContent=`Berhasil: ${done-failed} · Gagal: ${failed} · Total: ${total}`;
+ };
+ try{
+  let rows;
+  if(/\.xlsx$/i.test(f.name))rows=await parseXLSXFile(f);else rows=parseCSV((await f.text()).replace(/^\ufeff/,''));
+  if(!rows.length)throw new Error('File tidak berisi data.');
+  let header=rows[0].map(x=>String(x||'').trim().toLowerCase());
+  const hasHeader=header.some(x=>x.includes('bank'))&&header.some(x=>x.includes('rekening'))&&header.some(x=>x.includes('penerima'));
+  if(hasHeader){const bi=header.findIndex(x=>x.includes('bank')),ai=header.findIndex(x=>x.includes('rekening')),ni=header.findIndex(x=>x.includes('penerima'));rows=rows.slice(1).map(r=>[r[bi],r[ai],r[ni]])}else rows=rows.map(r=>[r[0],r[1],r[2]]);
+  let skipped=0,clean=[];
+  for(const r of rows){const [bank,account,name]=r.map(x=>String(x??'').trim());if(!bank||!account||!name){if(r.some(x=>String(x??'').trim()))skipped++;continue}clean.push({bank,account,name})}
+  if(!clean.length)throw new Error('Tidak ada baris data valid. Pastikan tiga kolom berisi Nama Bank, Nomor Rekening, dan Nama Penerima.');
+  const cloud=window.amaMartCloud;
+  if(!cloud?.ready||!cloud.client||cloud.profile?.role!=='owner')throw new Error('Login Owner Supabase diperlukan sebelum import.');
+  const unique=new Map();
+  for(const item of clean)unique.set(normalizeRecipientBank(item.bank)+'|'+item.account,item);
+  const items=[...unique.values()];
+  skipped+=clean.length-items.length;
+  if(!confirm(`Import ${items.length} data penerima unik dari ${/\.xlsx$/i.test(f.name)?'Excel':'CSV'} ke database cloud? Pasangan Nama Bank + Nomor Rekening yang sama hanya dikirim satu kali dan akan diperbarui jika sudah ada.`))return;
+  showProgress(0,items.length,0);
+  let completed=0,failed=0;const errors=[];
+  const concurrency=8;
+  for(let start=0;start<items.length;start+=concurrency){
+   const batch=items.slice(start,start+concurrency);
+   const results=await Promise.allSettled(batch.map(item=>cloud.client.rpc('owner_upsert_recipient',{p_recipient_id:null,p_bank_name:item.bank,p_account_number:item.account,p_name:item.name})));
+   for(let j=0;j<results.length;j++){
+    const result=results[j];completed++;
+    if(result.status==='rejected'){failed++;errors.push({item:batch[j],message:String(result.reason?.message||result.reason||'Kesalahan jaringan')})}
+    else if(result.value?.error){failed++;errors.push({item:batch[j],message:String(result.value.error.message||result.value.error)})}
+    else if(result.value?.data?.ok===false){failed++;errors.push({item:batch[j],message:String(result.value.data.message||'Ditolak server')})}
+   }
+   showProgress(completed,items.length,failed);
+  }
+  let refreshError=null;
+  try{await amaMartRefreshDigital();if(window.amaMartCloudSyncUI)await window.amaMartCloudSyncUI()}catch(e){refreshError=e}
+  if(progress){progress.remove();progress=null}
+  recipients();
+  let msg=`Import selesai diproses.\nBerhasil dikirim: ${completed-failed}\nGagal: ${failed}\nBaris kosong/tidak lengkap atau duplikat dalam file: ${skipped}`;
+  if(refreshError)msg+='\n\nPembaruan tampilan cloud belum selesai: '+(refreshError.message||refreshError)+'. Muat ulang data cloud untuk memeriksa hasil.';
+  if(errors.length)msg+='\n\nContoh kesalahan:\n'+errors.slice(0,5).map(x=>x.item.bank+' / '+x.item.account+': '+x.message).join('\n')+(errors.length>5?`\nDan ${errors.length-5} kesalahan lainnya.`:'');
+  if(failed)msg+='\n\nData yang berhasil tersimpan tidak dihapus. Setelah koneksi stabil, file yang sama dapat diimpor kembali; data dengan pasangan bank dan nomor rekening sama akan diperbarui, bukan digandakan.';
+  alert(msg);
+ }catch(e){if(progress){progress.remove();progress=null}alert('Import belum selesai: '+(e.message||e)+'\nJika sebagian data sudah terkirim, data tersebut tetap ada di cloud. Jangan hapus data yang sudah tersimpan.')}
+ finally{inp.value=''}
+}function dailyReport(){let d=window.reportDate||today(),allRows=digitalTx().filter(t=>t.date===d),rows=allRows.filter(isCompletedDigitalTx),outer=rows.reduce((s,t)=>s+t.outer,0),inner=rows.reduce((s,t)=>s+t.inner,0),net=profitSum(rows),closed=db.closed.includes(d),record=(db.cashClosingRecords||[]).find(x=>x.date===d),saved=record?.payload?.checklist||null,keys=['transactions_checked','banks_checked','cash_counted','profit_checked','difference_recorded'],labels=['Semua transaksi sudah diperiksa','Saldo bank sudah dicocokkan','Uang tunai sudah dihitung','Keuntungan admin sudah diperiksa','Selisih sudah dicatat bila ada'];frame('Laporan Harian & Tutup Kasir','Periksa transaksi, keuntungan, saldo, dan selesaikan rekonsiliasi sebelum toko tutup.',`<div class="panel"><div class="form"><div class="field"><label>Tanggal laporan</label><div style="display:flex;gap:7px;align-items:center"><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" aria-label="Tanggal laporan format hari/bulan/tahun" value="${reportDateDisplay(d)}" onchange="setReportDateInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setReportDateInput(this.value)}" style="flex:1;min-width:0"><button type="button" class="secondary" onclick="openReportDatePicker()" aria-label="Pilih tanggal dari kalender" title="Pilih tanggal dari kalender">📅</button></div><div id="reportCalendar" style="display:none"></div></div><div class="field"><label>Status tutup kasir</label><div style="padding:10px"><span class="pill">${closed?'SUDAH DITUTUP':'BELUM DITUTUP'}</span></div></div></div><div class="grid cards" style="margin-top:12px"><div class="card"><div class="label">Jumlah transaksi</div><div class="metric">${rows.length}</div></div><div class="card"><div class="label">Total Admin Luar</div><div class="metric">${money(outer)}</div></div><div class="card"><div class="label">Total Admin Dalam</div><div class="metric">${money(inner)}</div></div><div class="card"><div class="label">Keuntungan bersih</div><div class="metric green">${money(net)}</div></div></div><div class="grid two" style="margin-top:13px"><div class="panel"><h3>Posisi saldo sistem saat ini</h3>${db.banks.map(b=>`<div class="statrow"><span>${esc(b.name)}</span><b>${money(b.balance)}</b></div>`).join('')}<div class="statrow"><span>Uang tunai operasional</span><b>${money(db.cash)}</b></div><div class="statrow"><span>Saldo keuntungan admin</span><b>${money(db.profit)}</b></div></div><div class="panel"><h3>Checklist tutup kasir</h3>${labels.map((label,i)=>`<label class="check"><input type="checkbox" class="cash-close-check" data-check="${keys[i]}" ${saved?.[keys[i]]===true?'checked':''} ${closed?'disabled':''}> ${label}</label>`).join('')}${closed&&!saved?'<div class="notice">Penutupan tanggal ini dibuat sebelum FIX82. Checklist belum tercatat pada snapshot lama dan tidak diubah.</div>':''}<div class="actions"><button onclick="closeDay('${d}')" ${closed?'disabled':''}>Kunci laporan hari ini</button><button class="secondary" onclick="window.print()">Cetak laporan</button><button class="secondary" onclick="exportDay('${d}')">Export CSV</button></div></div></div><div class="panel" style="margin-top:13px"><h3>Rincian transaksi ${displayDate(d)}</h3>${txTable(allRows)}</div><div class="notice" style="margin-top:12px">Transaksi Processing tetap ditampilkan untuk pemantauan, tetapi tidak dihitung dalam total laporan. Status tutup kasir, snapshot laporan, dan checklist rekonsiliasi disimpan di Supabase. Penutupan tidak menghapus atau menimpa snapshot yang sudah ada.</div>`)}
+function reports(){
+ const mode=window.reportMode||'daily';
+ const tabs=`<div class="actions no-print" style="margin:0 0 14px"><button class="${mode==='daily'?'':'secondary'}" onclick="setReportMode('daily')">Harian</button><button class="${mode==='monthly'?'':'secondary'}" onclick="setReportMode('monthly')">Bulanan</button><button class="${mode==='yearly'?'':'secondary'}" onclick="setReportMode('yearly')">Tahunan</button></div>`;
+ if(mode==='monthly'){monthlyReport(tabs);return}
+ if(mode==='yearly'){yearlyReport(tabs);return}
+ dailyReport();
+ $('view').insertAdjacentHTML('afterbegin',tabs);
+}
+function setReportMode(mode){window.reportMode=mode;reports()}
+function reportRows(start,end){return digitalTx().filter(t=>isCompletedDigitalTx(t)&&String(t.date||'')>=start&&String(t.date||'')<=end)}
+function reportInternalRows(start,end){return (db.internalTx||[]).filter(t=>String(t.date||'')>=start&&String(t.date||'')<=end)}
+function reportSummaryCards(rows,internal){
+ const outer=rows.reduce((a,t)=>a+(+t.outer||0),0),inner=rows.reduce((a,t)=>a+(+t.inner||0),0),net=profitSum(rows);
+ return `<div class="grid cards" style="margin-top:12px"><div class="card"><div class="label">Jumlah transaksi berhasil</div><div class="metric">${rows.length}</div></div><div class="card"><div class="label">Total Admin Luar</div><div class="metric">${money(outer)}</div></div><div class="card"><div class="label">Total Admin Dalam</div><div class="metric">${money(inner)}</div></div><div class="card"><div class="label">Keuntungan bersih</div><div class="metric green">${money(net)}</div></div></div>
+ <div class="grid two" style="margin-top:12px"><div class="panel"><h3>Ringkasan transaksi internal</h3><div class="statrow"><span>Jumlah transaksi internal</span><b>${internal.length}</b></div>${['Pindah Saldo','Tambah Saldo Tunai','Tarik Saldo Tunai'].map(k=>{let a=internal.filter(x=>x.type===k);return `<div class="statrow"><span>${k} · ${a.length} kali</span><b>${money(a.reduce((n,x)=>n+(+x.amount||0),0))}</b></div>`}).join('')}<div class="small muted">Transaksi internal ditampilkan terpisah dan tidak dihitung sebagai pendapatan atau keuntungan.</div></div><div class="panel"><h3>Posisi saldo saat ini</h3>${db.banks.map(b=>`<div class="statrow"><span>${esc(b.name)}</span><b>${money(b.balance)}</b></div>`).join('')}<div class="statrow"><span>Kas operasional</span><b>${money(db.cash)}</b></div><div class="statrow"><span>Saldo keuntungan admin</span><b>${money(db.profit)}</b></div><div class="small muted">Ini posisi saldo saat ini, bukan saldo historis pada akhir periode.</div></div></div>`;
+}
+function serviceSummary(rows){
+ const grouped=types.map(type=>{
+  const a=rows.filter(t=>t.type===type);
+  const outer=a.reduce((n,t)=>n+(+t.outer||0),0);
+  const inner=a.reduce((n,t)=>n+(+t.inner||0),0);
+  const net=profitSum(a);
+  return {type,count:a.length,outer,inner,net,avg:a.length?net/a.length:0};
+ }).filter(x=>x.count).sort((a,b)=>b.net-a.net||b.count-a.count);
+ if(!grouped.length)return '<div class="empty">Belum ada transaksi pada periode ini.</div>';
+ const totalNet=grouped.reduce((n,x)=>n+x.net,0);
+ const totalCount=grouped.reduce((n,x)=>n+x.count,0);
+ const topProfit=grouped[0];
+ const topVolume=grouped.slice().sort((a,b)=>b.count-a.count||b.net-a.net)[0];
+ const maxBar=Math.max(1,...grouped.map(x=>Math.max(0,x.net)));
+ const share=x=>totalNet>0?Math.max(0,Math.min(100,x.net/totalNet*100)):0;
+ const insights=`<div class="grid two" style="margin:10px 0 14px">
+  <div class="card"><div class="label">Keuntungan terbesar</div><div style="font-weight:800;margin-top:5px">${esc(topProfit.type)}</div><div class="metric green">${money(topProfit.net)}</div><div class="small muted">${topProfit.count} transaksi · rata-rata ${money(topProfit.avg)} per transaksi</div></div>
+  <div class="card"><div class="label">Transaksi terbanyak</div><div style="font-weight:800;margin-top:5px">${esc(topVolume.type)}</div><div class="metric">${topVolume.count} transaksi</div><div class="small muted">Keuntungan ${money(topVolume.net)}</div></div>
+ </div>`;
+ const bars=`<div style="display:grid;gap:12px;margin:12px 0 16px">${grouped.map((x,i)=>`<div>
+  <div class="statrow"><span><b>${i+1}. ${esc(x.type)}</b><span class="muted small"> · ${x.count} transaksi</span></span><b>${money(x.net)}</b></div>
+  <div style="height:9px;background:#edf3ef;border-radius:99px;overflow:hidden;margin-top:6px"><span style="display:block;height:100%;width:${Math.max(0,x.net)/maxBar*100}%;background:linear-gradient(90deg,#13845f,#39b47d);border-radius:99px"></span></div>
+  <div class="small muted" style="margin-top:3px">${share(x).toFixed(1)}% dari total keuntungan bersih</div>
+ </div>`).join('')}</div>`;
+ const table=`<div class="tablewrap"><table><tr><th>Peringkat</th><th>Jenis layanan</th><th class="num">Transaksi</th><th class="num">Admin Luar</th><th class="num">Admin Dalam</th><th class="num">Keuntungan bersih</th><th class="num">Rata-rata/transaksi</th></tr>${grouped.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.type)}</td><td class="num">${x.count}</td><td class="num">${money(x.outer)}</td><td class="num">${money(x.inner)}</td><td class="num"><b>${money(x.net)}</b></td><td class="num">${money(x.avg)}</td></tr>`).join('')}<tr><th colspan="2">TOTAL</th><th class="num">${totalCount}</th><th class="num">${money(grouped.reduce((n,x)=>n+x.outer,0))}</th><th class="num">${money(grouped.reduce((n,x)=>n+x.inner,0))}</th><th class="num">${money(totalNet)}</th><th class="num">—</th></tr></table></div>`;
+ return `${insights}<h4 style="margin:8px 0">Peringkat keuntungan per layanan</h4>${bars}${table}<div class="small muted" style="margin-top:8px">Peringkat diurutkan berdasarkan keuntungan bersih (Admin Luar dikurangi Admin Dalam). Jika sama, jumlah transaksi menjadi pembanding. Rata-rata dihitung dari keuntungan bersih dibagi jumlah transaksi.</div>`;
+}
+function periodComparison(currentRows,previousRows,previousLabel){
+ const currentProfit=profitSum(currentRows),previousProfit=profitSum(previousRows);
+ const currentCount=currentRows.length,previousCount=previousRows.length;
+ const delta=currentProfit-previousProfit,txDelta=currentCount-previousCount;
+ const pct=previousProfit!==0?(delta/Math.abs(previousProfit))*100:null;
+ const trend=delta>0?'Naik':delta<0?'Turun':'Tetap';
+ const tone=delta>0?'#13845f':delta<0?'#c05a45':'#667085';
+ const pctText=pct===null?(currentProfit===0?'Belum ada keuntungan':'Tidak dapat dibandingkan (periode sebelumnya Rp0)'):`${Math.abs(pct).toFixed(1)}% ${trend.toLowerCase()}`;
+ const txText=`${txDelta>0?'+':''}${txDelta} transaksi dibanding periode sebelumnya`;
+ return `<div class="panel" style="margin-top:13px"><h3>Perbandingan dengan ${esc(previousLabel)}</h3><div class="grid two">
+  <div class="card"><div class="label">Perubahan keuntungan bersih</div><div class="metric" style="color:${tone}">${delta>0?'+':''}${money(delta)}</div><div class="small muted">${pctText}</div><div class="small muted" style="margin-top:5px">Periode ini: ${money(currentProfit)} · Sebelumnya: ${money(previousProfit)}</div></div>
+  <div class="card"><div class="label">Perubahan jumlah transaksi</div><div class="metric" style="color:${txDelta>0?'#13845f':txDelta<0?'#c05a45':'#344054'}">${txDelta>0?'+':''}${txDelta}</div><div class="small muted">${txText}</div><div class="small muted" style="margin-top:5px">Periode ini: ${currentCount} · Sebelumnya: ${previousCount}</div></div>
+ </div></div>`;
+}
+function monthlyReport(tabs){
+ let v=window.reportMonth||today().slice(0,7),parts=v.split('-'),y=Number(parts[0]),m=Number(parts[1]);
+ if(!y||m<1||m>12){v=today().slice(0,7);parts=v.split('-');y=+parts[0];m=+parts[1];window.reportMonth=v}
+ let start=`${v}-01`,end=isoDate(new Date(y,m,0)),allRows=digitalTx().filter(t=>String(t.date||'')>=start&&String(t.date||'')<=end),rows=allRows.filter(isCompletedDigitalTx),internal=reportInternalRows(start,end),outer=rows.reduce((a,t)=>a+(+t.outer||0),0),inner=rows.reduce((a,t)=>a+(+t.inner||0),0),net=profitSum(rows);
+ let days=Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{let d=`${v}-${String(i+1).padStart(2,'0')}`,a=rows.filter(t=>t.date===d);return {date:d,count:a.length,net:profitSum(a)}}).filter(x=>x.count);
+ let max=Math.max(1,...days.map(x=>x.net));
+ frame('Laporan Bulanan','Rekap transaksi, keuntungan, layanan, dan transaksi internal per bulan.',`${tabs}<div class="panel"><div class="field" style="max-width:260px"><label>Pilih bulan laporan</label><input type="month" value="${v}" onchange="window.reportMonth=this.value;monthlyReportPage()"></div><div class="muted small" style="margin-top:7px">Periode: ${displayDate(start)} sampai ${displayDate(end)}</div></div>${reportSummaryCards(rows,internal)}${periodComparison(rows,reportRows(isoDate(new Date(y,m-2,1)),isoDate(new Date(y,m-1,0))),new Date(y,m-2,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}))}<div class="panel" style="margin-top:13px"><h3>Keuntungan bersih per hari</h3>${days.length?days.map(x=>`<div style="margin:10px 0"><div class="statrow"><span>${displayDate(x.date)} · ${x.count} transaksi</span><b>${money(x.net)}</b></div><div class="bar"><span style="width:${Math.max(0,x.net)/max*100}%"></span></div></div>`).join(''):'<div class="empty">Belum ada transaksi pada bulan ini.</div>'}</div><div class="panel" style="margin-top:13px"><h3>Rekap keuntungan per jenis layanan</h3>${serviceSummary(rows)}</div><div class="panel" style="margin-top:13px"><h3>Rincian transaksi bulan ini</h3>${txTable(allRows.slice().reverse())}<div class="small muted" style="margin-top:8px">Transaksi Processing ditampilkan untuk pemantauan, tetapi tidak masuk total dan keuntungan laporan.</div><div class="actions no-print"><button class="secondary" onclick="exportPeriod('monthly','${v}')">Export CSV Bulanan</button><button class="secondary" onclick="window.print()">Cetak laporan</button></div></div>`);
+}
+function monthlyReportPage(){reports()}
+function yearlyReport(tabs){
+ let y=Number(window.reportYear||today().slice(0,4));if(!Number.isFinite(y)||y<2000||y>2100)y=Number(today().slice(0,4));
+ let start=`${y}-01-01`,end=`${y}-12-31`,allRows=digitalTx().filter(t=>String(t.date||'')>=start&&String(t.date||'')<=end),rows=reportRows(start,end),internal=reportInternalRows(start,end);
+ let months=Array.from({length:12},(_,i)=>{let mm=String(i+1).padStart(2,'0'),a=rows.filter(t=>String(t.date||'').slice(0,7)===`${y}-${mm}`);return {month:`${y}-${mm}`,count:a.length,outer:a.reduce((n,t)=>n+(+t.outer||0),0),inner:a.reduce((n,t)=>n+(+t.inner||0),0),net:profitSum(a)}}),max=Math.max(1,...months.map(x=>x.net));
+ frame('Laporan Tahunan','Ringkasan kinerja layanan digital dan keuntungan bersih per bulan.',`${tabs}<div class="panel"><div class="field" style="max-width:220px"><label>Pilih tahun laporan</label><input type="number" min="2000" max="2100" value="${y}" onchange="window.reportYear=this.value;yearlyReportPage()"></div><div class="muted small" style="margin-top:7px">Periode: ${displayDate(start)} sampai ${displayDate(end)}</div></div>${reportSummaryCards(rows,internal)}${periodComparison(rows,reportRows(`${y-1}-01-01`,`${y-1}-12-31`),String(y-1))}<div class="panel" style="margin-top:13px"><h3>Perkembangan keuntungan per bulan · ${y}</h3>${months.map(x=>`<div style="margin:10px 0"><div class="statrow"><span>${x.month} · ${x.count} transaksi</span><b>${money(x.net)}</b></div><div class="bar"><span style="width:${Math.max(0,x.net)/max*100}%"></span></div></div>`).join('')}</div><div class="panel" style="margin-top:13px"><h3>Rekap bulanan</h3><div class="tablewrap"><table><tr><th>Bulan</th><th class="num">Transaksi</th><th class="num">Admin Luar</th><th class="num">Admin Dalam</th><th class="num">Keuntungan bersih</th></tr>${months.map(x=>`<tr><td>${x.month}</td><td class="num">${x.count}</td><td class="num">${money(x.outer)}</td><td class="num">${money(x.inner)}</td><td class="num"><b>${money(x.net)}</b></td></tr>`).join('')}</table></div></div><div class="panel" style="margin-top:13px"><h3>Rekap keuntungan per jenis layanan</h3>${serviceSummary(rows)}</div><div class="panel" style="margin-top:13px"><h3>Rincian transaksi tahun ini</h3>${txTable(allRows.slice().reverse())}<div class="small muted" style="margin-top:8px">Transaksi Processing ditampilkan untuk pemantauan, tetapi tidak masuk total dan keuntungan laporan.</div><div class="actions no-print"><button class="secondary" onclick="exportPeriod('yearly','${y}')">Export CSV Tahunan</button><button class="secondary" onclick="window.print()">Cetak laporan</button></div></div>`);
+}
+function yearlyReportPage(){reports()}
+function exportPeriod(kind,value){
+ let start=kind==='monthly'?`${value}-01`:`${value}-01-01`,end=kind==='monthly'?isoDate(new Date(Number(value.slice(0,4)),Number(value.slice(5,7)),0)):`${value}-12-31`,rows=reportRows(start,end),internal=reportInternalRows(start,end);
+ let data=[['JENIS DATA','REFERENSI','TANGGAL','JENIS','PELANGGAN/DETAIL','NOMINAL','ADMIN LUAR','ADMIN DALAM','KEUNTUNGAN BERSIH']];
+ rows.forEach(t=>data.push(['TRANSAKSI DIGITAL',t.ref,t.date,t.type,t.customer,t.amount,t.outer,t.inner,t.net]));
+ internal.forEach(t=>data.push(['TRANSAKSI INTERNAL',t.ref,t.date,t.type,t.detail,t.amount,'','','']));
+ downloadCSV(`laporan_${kind}_${value}.csv`,data);
+}
+async function closeDay(d){if(db.closed.includes(d)){alert('Tanggal ini sudah ditutup di cloud.');return}const checks=[...document.querySelectorAll('.cash-close-check')],checklist=Object.fromEntries(checks.map(x=>[x.dataset.check,x.checked]));if(checks.length!==5||checks.some(x=>!x.checked)){alert('Lengkapi kelima checklist tutup kasir terlebih dahulu. Pastikan semua pemeriksaan benar-benar sudah dilakukan.');return}if(!confirm('Tutup laporan '+d+' dan simpan snapshot transaksi, saldo, serta lima checklist rekonsiliasi ke Supabase?'))return;const rows=digitalTx().filter(t=>t.date===d&&isCompletedDigitalTx(t)),outer=rows.reduce((s,t)=>s+(Number(t.outer)||0),0),inner=rows.reduce((s,t)=>s+(Number(t.inner)||0),0),net=profitSum(rows);const payload={version:2,transaction_count:rows.length,total_nominal:rows.reduce((s,t)=>s+(Number(t.amount)||0),0),admin_luar:outer,admin_dalam:inner,net_profit:net,banks:db.banks.map(b=>({name:b.name,balance:Number(b.balance)||0})),cash_balance:Number(db.cash)||0,profit_balance:Number(db.profit)||0,transaction_refs:rows.map(t=>String(t.ref||'')).filter(Boolean),checklist,closed_at:new Date().toISOString()};try{await ownerCloudRpc('owner_close_cash_day',{p_closing_date:d,p_payload:payload,p_notes:''});alert('Tutup kasir dan checklist berhasil disimpan ke Supabase.');reports()}catch(e){alert('Tutup kasir belum tersimpan ke cloud: '+(e.message||e))}}function exportDay(d){let rows=digitalTx().filter(t=>t.date===d&&isCompletedDigitalTx(t));downloadCSV('laporan_harian_'+d+'.csv',[['Referensi AMA','Referensi Bank/Provider','Tanggal','Jenis','Pelanggan','Nominal','Bank Tujuan','Nomor Rekening Tujuan','Nama Penerima','Admin Luar','Admin Dalam','Untung Bersih','Sumber'],...rows.map(t=>[t.ref,t.providerRef,t.date,t.type,t.customer,t.amount,t.destBank,t.destAccount,t.destName,t.outer,t.inner,t.net,t.source])])}
+function settings(){let st=db.settings||{};frame('Pengaturan AMA MART Digital','Atur logo dashboard dan identitas struk. Pengaturan disimpan di cloud toko agar sama pada kedua laptop.',`<div class="panel"><h3>Identitas dashboard AMA MART</h3><div class="field"><label>Logo AMA MART berwarna untuk sidebar</label><input id="dashboardLogoFile" type="file" accept="image/png,image/jpeg" onchange="loadDashboardLogo(this)"><div class="field-hint">Unggah logo AMA MART versi berwarna. Logo ini terpisah dari logo hitam-putih untuk struk.</div></div><div id="dashboardLogoPreview" style="margin-top:12px">${db.settings.dashboardLogo?`<img src="${db.settings.dashboardLogo}" style="max-width:180px;max-height:90px;object-fit:contain">`:'<span class="muted small">Belum ada logo dashboard yang diunggah.</span>'}</div><div class="actions"><button onclick="saveDashboardLogo()">Simpan logo dashboard</button><button class="secondary" onclick="removeDashboardLogo()">Hapus logo dashboard</button></div></div><div class="panel" style="margin-top:13px"><h3>Pengaturan struk transaksi</h3><div class="form"><div class="field"><label>Lokasi AMA MART</label><input id="receiptLocation" value="${esc(st.location||'')}" placeholder="Contoh: Sidoarjo"></div><div class="field"><label>Logo AMA MART (PNG/JPG/JPEG)</label><input id="receiptLogo" type="file" accept="image/png,image/jpeg" onchange="loadReceiptLogo(this)"><div class="field-hint">PNG transparan lebih disarankan. Logo akan disimpan pada pengaturan cloud toko setelah tombol Simpan ditekan.</div></div><div class="field"><label>Ukuran logo pada struk</label><select id="receiptLogoSize"><option value="small" ${st.logoSize==='small'?'selected':''}>Kecil</option><option value="medium" ${!st.logoSize||st.logoSize==='medium'?'selected':''}>Sedang</option><option value="large" ${st.logoSize==='large'?'selected':''}>Besar</option></select></div></div><div id="receiptLogoPreview" style="margin-top:12px;text-align:center">${st.logo?`<img src="${st.logo}" style="max-width:${st.logoSize==='small'? '90px':st.logoSize==='large'?'190px':'140px'};max-height:85px;object-fit:contain">`:'<span class="muted small">Belum ada logo yang diunggah.</span>'}</div><div class="actions"><button onclick="saveReceiptSettings()">Simpan pengaturan struk</button><button class="secondary" onclick="previewLatestReceipt()">Pratinjau struk terakhir</button></div></div><div class="panel" style="margin-top:13px"><h3>Ruang lingkup AMA MART Digital</h3><ul><li>Khusus transaksi digital; modul POS, penjualan barang, pembelian, dan stok tidak digabungkan.</li><li>E-Samsat dikelola sebagai aplikasi terpisah karena menggunakan modal tersendiri.</li><li>Saldo rekening modal, uang tunai operasional, dan saldo keuntungan admin dipisahkan.</li><li>Admin Luar adalah biaya pelanggan; Admin Dalam adalah biaya penyedia dan tidak ditampilkan pada struk pelanggan.</li><li>Data pelanggan, penerima, peringkat loyalitas, laporan harian, dan tutup kasir tetap tersedia.</li></ul><div class="actions"><button class="secondary" onclick="backup()">Cadangkan data V3.11</button><label class="secondary" style="display:inline-flex;align-items:center;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer">Pulihkan Database (Restore)<input type="file" accept="application/json,.json" style="display:none" onchange="restoreDatabase(this)"></label><button class="danger" onclick="resetAll()">Reset seluruh data</button></div></div><div class="notice" style="margin-top:13px"><b>Backup & pemulihan cloud:</b> Cadangan, pemulihan, dan reset menggunakan Supabase serta hanya tersedia untuk Owner aktif. File backup berisi data operasional toko; simpan dengan aman dan jangan dibagikan. Restore mengganti data operasional toko dari file backup. Reset membuat backup cloud terlebih dahulu, lalu mengosongkan transaksi digital/internal dan saldo sesuai ketentuan. Pengujian akhir tetap diperlukan sebelum digunakan untuk transaksi nyata. Import penerima mendukung Excel (.xlsx) dan CSV lama.</div>`)}
+function loadDashboardLogo(inp){let f=inp.files&&inp.files[0];if(!f)return;if(!/^image\/(png|jpeg)$/.test(f.type)){alert('Pilih file PNG atau JPG/JPEG.');inp.value='';return}if(f.size>1500000){alert('Ukuran logo maksimal 1,5 MB.');inp.value='';return}let r=new FileReader();r.onload=()=>{$('dashboardLogoPreview').innerHTML=`<img src="${r.result}" style="max-width:180px;max-height:90px;object-fit:contain">`;window.pendingDashboardLogo=String(r.result)};r.readAsDataURL(f)}
+async function saveSettingsToCloud(){const c=window.amaMartCloud;if(!c?.ready||!c.client||c.profile?.role!=='owner'||!c.profile?.shop_id)throw new Error('Login Owner Supabase diperlukan.');const payload={shop_id:c.profile.shop_id,settings:db.settings||{},updated_by:c.profile.user_id,updated_at:new Date().toISOString()};const {error}=await c.client.from('app_settings').upsert(payload,{onConflict:'shop_id'});if(error)throw error;save();return true}
+async function saveDashboardLogo(){db.settings=db.settings||{};if(window.pendingDashboardLogo)db.settings.dashboardLogo=window.pendingDashboardLogo;try{await saveSettingsToCloud();renderSidebarLogo();alert('Logo dashboard berhasil disimpan ke Supabase dan dapat digunakan di kedua laptop.')}catch(e){alert('Logo dashboard belum tersimpan ke cloud: '+(e.message||e))}}
+async function removeDashboardLogo(){db.settings=db.settings||{};db.settings.dashboardLogo='';window.pendingDashboardLogo='';try{await saveSettingsToCloud();renderSidebarLogo();$('dashboardLogoPreview').innerHTML='<span class="muted small">Belum ada logo dashboard yang diunggah.</span>';alert('Logo dashboard berhasil dihapus dari pengaturan cloud.')}catch(e){alert('Penghapusan logo belum tersimpan ke cloud: '+(e.message||e))}}
+function renderSidebarLogo(){let el=$('sidebarBrandLogo');if(!el)return;let logo=db.settings?.dashboardLogo;el.innerHTML=logo?`<img src="${logo}" alt="Logo AMA MART berwarna">`:'<div class="side-brand-fallback">AMA MART</div>'}
+function loadReceiptLogo(inp){let f=inp.files&&inp.files[0];if(!f)return;if(!/^image\/(png|jpeg)$/.test(f.type)){alert('Pilih file PNG atau JPG/JPEG.');inp.value='';return}if(f.size>1500000){alert('Ukuran logo maksimal 1,5 MB agar penyimpanan browser tidak cepat penuh.');inp.value='';return}let r=new FileReader();r.onload=()=>{db.settings.logo=String(r.result);let size=$('receiptLogoSize').value;$('receiptLogoPreview').innerHTML=`<img src="${db.settings.logo}" style="max-width:${size==='small'?'90px':size==='large'?'190px':'140px'};max-height:85px;object-fit:contain">`};r.readAsDataURL(f)}
+async function saveReceiptSettings(){db.settings=db.settings||{};db.settings.location=$('receiptLocation').value.trim();delete db.settings.senderBank;db.settings.logoSize=$('receiptLogoSize').value;try{await saveSettingsToCloud();alert('Pengaturan struk berhasil disimpan ke Supabase dan dapat digunakan di kedua laptop.')}catch(e){alert('Pengaturan struk belum tersimpan ke cloud: '+(e.message||e))}}
+function receiptHTML(t){
+let st=db.settings||{},size=st.logoSize==='small'?82:st.logoSize==='large'?165:128,
+logo=st.logo?`<img src="${st.logo}" class="logo" style="max-width:${size}px;max-height:46px;object-fit:contain;filter:grayscale(1)">`:'',
+senderName=esc(t.senderName||t.senderBank||'—'),
+detailRow=(label,value)=>`<div class="row"><span class="label">${label}</span><span class="colon">:</span><span class="value">${value||'—'}</span></div>`;
+let details='';
+if(t.type==='Transfer Antarbank'){
+ details+=`<div class="section-title">PENGIRIM</div>`;
+ details+=detailRow('BANK',esc(t.source||'—'))+detailRow('NAMA',senderName);
+ details+=`<div class="section-title recipient-title">PENERIMA</div>`;
+ details+=detailRow('BANK',esc(t.destBank||'—'))+detailRow('NO. REK',esc(t.destAccount||'—'))+detailRow('NAMA',esc(t.destName||'—'));
+}else{
+ if(t.source||senderName!=='—')details+=`<div class="section-title">${t.type==='Tarik Tunai'?'PENARIKAN KE':'PENGIRIM'}</div>`+detailRow('BANK',esc(t.source||'—'))+detailRow('NAMA',senderName);
+ if(t.destBank||t.destAccount||t.destName)details+=`<div class="section-title recipient-title">PENERIMA</div>`+detailRow('BANK',esc(t.destBank||'—'))+detailRow('NO. REK',esc(t.destAccount||'—'))+detailRow('NAMA',esc(t.destName||'—'));
+}
+if(t.destAddress)details+=detailRow('ALAMAT',esc(t.destAddress));
+if(t.vaBank||t.vaNumber||t.vaOwner){details+=`<div class="section-title recipient-title">PENERIMA</div>`;details+=detailRow('BANK',esc(t.vaBank||'—'))+detailRow('NO. VA',esc(t.vaNumber||'—'))+detailRow('NAMA',esc(t.vaOwner||'—'));}
+if(t.bpjsNumber)details+=detailRow('NO. BPJS',esc(t.bpjsNumber))+detailRow('NAMA',esc(t.bpjsOwner||'—'))+detailRow('LAYANAN',esc(t.serviceKind||''));
+if(t.plnMeter)details+=detailRow('ID PELANGGAN',esc(t.plnMeter))+detailRow('NAMA PLN',esc(t.plnName||'—'))+detailRow('LAYANAN',esc(t.serviceKind||''));
+if(t.mfContract)details+=detailRow('CICILAN',esc(t.mfKind||''))+detailRow('NO. KONTRAK',esc(t.mfContract))+detailRow('NAMA',esc(t.mfOwner||'—'));
+if(t.topTarget)details+=detailRow('PRODUK',esc((t.topProduct||'')+' '+(t.topProvider||'')))+detailRow('NO. TUJUAN',esc(t.topTarget));
+if(t.gameId)details+=detailRow('PRODUK',esc((t.gameProduct||'')+' '+(t.gameProvider||'')))+detailRow('ID GAME',esc(t.gameId));
+if(t.brizziNumber)details+=detailRow('NO. BRIZZI',esc(t.brizziNumber));
+if(t.ewTarget)details+=detailRow('E-WALLET',esc(t.ewKind||''))+detailRow('AKUN',esc(t.ewTarget))+detailRow('NAMA',esc(t.ewOwner||'—'));
+let total=t.type==='Jasa Gesek ATM'?t.outer:t.amount+t.outer;
+let title=t.type==='Transfer Antarbank'?'Transfer Antar Bank':t.type;
+let processState=String(t.processingStatus||'PROCESSING').toUpperCase();
+let receiptStatus=String(t.status||'').toUpperCase()==='DIBATALKAN'||['GAGAL','DIBATALKAN','CANCELLED','VOID'].includes(processState)?'GAGAL':'BERHASIL';
+return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Struk ${esc(t.ref)}</title>
+<style>
+@page{size:58mm auto;margin:0}
+*{box-sizing:border-box}
+html,body{width:58mm!important;margin:0!important;padding:0!important}
+body{width:58mm!important;padding:2mm 4mm 2mm 3mm!important;font:7pt Tahoma,Arial,sans-serif;color:#000}
+@media print{.preview-toolbar{display:none!important}html,body{width:58mm!important;margin:0!important;padding:0!important}body{padding:2mm 4mm 2mm 3mm!important;font-family:Tahoma,Arial,sans-serif!important;font-size:7pt!important}}
+.header{text-align:center;width:100%;margin:0 auto 2px}
+.logo{display:block;margin:0 auto 3px;max-width:78%;max-height:42px;height:auto}
+h2{font-size:8.5pt;line-height:1.1;margin:2px 0;font-weight:700}
+p{margin:2px 0;line-height:1.15}
+.line{border:0;border-top:1px dashed #000;margin:3px 0}
+.section{margin:2px 0}
+.section-title{font-size:7pt;font-weight:400;margin:2.5px 0 1px;text-align:left;padding-left:4mm}
+.recipient-title{margin-top:4px}
+.row{display:grid;grid-template-columns:29% 4% minmax(0,67%);column-gap:0;width:100%;margin:1.8px 0;align-items:start;font-size:7pt;line-height:1.2}
+.row .label{white-space:nowrap;font-size:6.7pt;letter-spacing:-.1px;padding-left:4mm}
+.row .value{min-width:0;overflow-wrap:anywhere;word-break:normal;font-size:7pt;padding-left:0}
+.row .colon{text-align:center;font-size:7pt;white-space:nowrap}
+.transaction-type{font-size:7pt;font-weight:700;text-align:center;margin:4px 0}
+.amounts .row{grid-template-columns:29% 4% minmax(0,67%);margin:1.7px 0}
+.success{font-weight:700;font-size:7.5pt}
+.footer{font-size:7pt;line-height:1.2}
+.preview-toolbar{box-sizing:border-box}
+</style>
+<style id="ama-sidebar-final-color">
+/* Sidebar disamakan persis dengan gradasi banner Selamat Datang */
+.side{
+  background:linear-gradient(115deg,#075b49 0%,#13866c 48%,#35a6a0 100%) !important;
+}
+.side::before,
+.side::after{
+  display:none !important;
+  background-image:none !important;
+}
+</style>
+
+<style id="ama-service-colorful-fix50">
+/* Kartu layanan: palet berbeda, tetap lembut dan mudah dibaca */
+.service-tile:nth-child(6n+1){background:linear-gradient(145deg,#e7f2ff,#f7fbff)!important;border-color:#b9d7ff!important;color:#174b83!important}
+.service-tile:nth-child(6n+1) .svc-icon{background:linear-gradient(145deg,#2478d4,#45a3f5)!important;color:#fff!important}
+.service-tile:nth-child(6n+2){background:linear-gradient(145deg,#fff1e4,#fffaf5)!important;border-color:#ffd0a6!important;color:#8a4b13!important}
+.service-tile:nth-child(6n+2) .svc-icon{background:linear-gradient(145deg,#e8892c,#f6b34c)!important;color:#fff!important}
+.service-tile:nth-child(6n+3){background:linear-gradient(145deg,#e8f8ef,#f8fffb)!important;border-color:#b6e6ca!important;color:#17643c!important}
+.service-tile:nth-child(6n+3) .svc-icon{background:linear-gradient(145deg,#15945a,#45bd83)!important;color:#fff!important}
+.service-tile:nth-child(6n+4){background:linear-gradient(145deg,#f1eaff,#fcfaff)!important;border-color:#d4c2ff!important;color:#57358c!important}
+.service-tile:nth-child(6n+4) .svc-icon{background:linear-gradient(145deg,#7952c7,#a17be8)!important;color:#fff!important}
+.service-tile:nth-child(6n+5){background:linear-gradient(145deg,#fff0f2,#fffafb)!important;border-color:#ffc5cf!important;color:#963b50!important}
+.service-tile:nth-child(6n+5) .svc-icon{background:linear-gradient(145deg,#d94f70,#f1849b)!important;color:#fff!important}
+.service-tile:nth-child(6n+6){background:linear-gradient(145deg,#e5f8fa,#f8feff)!important;border-color:#b6e6ec!important;color:#17616a!important}
+.service-tile:nth-child(6n+6) .svc-icon{background:linear-gradient(145deg,#1595a4,#4bbdca)!important;color:#fff!important}
+.service-tile{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important}
+.service-tile:hover{transform:translateY(-3px)!important;box-shadow:0 8px 18px rgba(25,65,55,.14)!important}
+.category-tab{transition:all .18s ease!important}
+.category-tab:nth-child(1){background:#e7f2ff!important;border-color:#b9d7ff!important;color:#205f9e!important}
+.category-tab:nth-child(2){background:#fff1e4!important;border-color:#ffd0a6!important;color:#9a5a1c!important}
+.category-tab:nth-child(3){background:#eee9ff!important;border-color:#d4c2ff!important;color:#6542a0!important}
+.category-tab:nth-child(4){background:#e5f8fa!important;border-color:#b6e6ec!important;color:#176b75!important}
+.category-tab:nth-child(1).active{background:linear-gradient(120deg,#2478d4,#45a3f5)!important;border-color:#2478d4!important;color:#fff!important}
+.category-tab:nth-child(2).active{background:linear-gradient(120deg,#e8892c,#f6b34c)!important;border-color:#e8892c!important;color:#fff!important}
+.category-tab:nth-child(3).active{background:linear-gradient(120deg,#7952c7,#a17be8)!important;border-color:#7952c7!important;color:#fff!important}
+.category-tab:nth-child(4).active{background:linear-gradient(120deg,#1595a4,#4bbdca)!important;border-color:#1595a4!important;color:#fff!important}
+</style>
+
+<style id="tx-detail-alignment-fix65">
+/* FIX65: detail transaksi satu daftar, label : nilai sejajar */
+#txDetailFields.tx-detail-grid{display:flex !important;flex-direction:column !important;grid-template-columns:none !important;gap:0 !important;width:100% !important;margin-top:16px !important;border:1px solid #e1e9e4 !important;border-radius:10px !important;background:#fff !important;overflow:hidden !important;}
+#txDetailFields .tx-detail-item{display:grid !important;grid-template-columns:180px 14px minmax(0,1fr) !important;align-items:start !important;column-gap:8px !important;row-gap:0 !important;width:100% !important;box-sizing:border-box !important;padding:10px 14px !important;margin:0 !important;border:0 !important;border-bottom:1px solid #edf1ee !important;border-radius:0 !important;background:#fff !important;min-width:0 !important;}
+#txDetailFields .tx-detail-item:last-child{border-bottom:0 !important;}
+#txDetailFields .tx-detail-label{display:block !important;float:none !important;color:#53665c !important;font-weight:600 !important;white-space:normal !important;min-width:0 !important;}
+#txDetailFields .tx-detail-label:after{content:none !important;display:none !important;}
+#txDetailFields .tx-detail-item span:after{content:none !important;display:none !important;float:none !important;} /* FIX67: matikan pseudo-colon global pada kedua span */
+#txDetailFields .tx-detail-colon{display:block !important;float:none !important;text-align:center !important;color:#53665c !important;font-weight:600 !important;}
+#txDetailFields .tx-detail-colon:after{content:none !important;display:none !important;} /* FIX67: titik dua hanya berasal dari elemen khusus */
+#txDetailFields .tx-detail-item b{display:block !important;min-width:0 !important;font-weight:700 !important;overflow-wrap:anywhere !important;word-break:normal !important;white-space:normal !important;}
+@media(max-width:600px){#txDetailFields .tx-detail-item{grid-template-columns:125px 12px minmax(0,1fr) !important;column-gap:6px !important;padding:9px 10px !important;}}
+</style>
+
+<style id="fix70-detail-colon-final">
+/* FIX70: struktur HTML adalah label + elemen ':' + nilai (3 kolom). */
+#txDetailFields .tx-detail-item{
+  display:grid !important;
+  grid-template-columns:minmax(125px,145px) 12px minmax(0,1fr) !important;
+  align-items:start !important;
+  column-gap:8px !important;
+  row-gap:0 !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+#txDetailFields .tx-detail-item .tx-detail-label{
+  display:block !important;
+  min-width:0 !important;
+  white-space:normal !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  float:none !important;
+}
+/* Hapus pseudo-colon CSS lama; satu-satunya ':' adalah span tx-detail-colon. */
+#txDetailFields .tx-detail-item span::before,
+#txDetailFields .tx-detail-item span::after,
+#txDetailFields .tx-detail-label::before,
+#txDetailFields .tx-detail-label::after,
+#txDetailFields .tx-detail-colon::before,
+#txDetailFields .tx-detail-colon::after{
+  content:none !important;
+  display:none !important;
+}
+#txDetailFields .tx-detail-item .tx-detail-colon{
+  display:block !important;
+  text-align:center !important;
+  float:none !important;
+  color:#53665c !important;
+  font-weight:600 !important;
+  white-space:nowrap !important;
+}
+#txDetailFields .tx-detail-item b{
+  display:block !important;
+  min-width:0 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+}
+@media(max-width:600px){
+  #txDetailFields .tx-detail-item{
+    grid-template-columns:minmax(105px,125px) 12px minmax(0,1fr) !important;
+    column-gap:6px !important;
+  }
+}
+</style>
+<style id="fix71-single-colon-guard">
+#txDetailFields .tx-detail-item .tx-detail-label::before,
+#txDetailFields .tx-detail-item .tx-detail-label::after,
+#txDetailFields .tx-detail-item .tx-detail-colon::before,
+#txDetailFields .tx-detail-item .tx-detail-colon::after{
+  content:none!important;
+  display:none!important;
+}
+#txDetailFields .tx-detail-item .tx-detail-colon{
+  display:block!important;
+}
+</style>
+</head><body>
+<div class="header">${logo}<h2>AMA MART</h2><p>Payment &amp; Sembako</p><p>${esc(st.location||'')}</p></div>
+<hr class="line">
+<div class="section">
+${detailRow('TANGGAL',esc(receiptDate(t.date)))}
+${t.time?detailRow('JAM',esc(t.time)):''}
+${detailRow('REF',esc(t.ref))}
+${detailRow('CUST',esc(t.customer||'—'))}
+${t.phone?detailRow('PHONE',esc(t.phone)):''}
+</div>
+<div class="transaction-type">${esc(title).toUpperCase()}</div>
+<div class="section">${details}</div>
+<hr class="line">
+<div class="amounts">
+${t.type==='Jasa Gesek ATM'?'':detailRow('NOMINAL',money(t.amount))}
+${detailRow('ADMIN',money(t.outer))}
+${detailRow('TOTAL',money(total))}
+</div>
+<hr class="line">
+<div class="header"><div class="success">${esc(receiptStatus)}</div><p class="footer">${receiptStatus==='GAGAL'?'Transaksi Dibatalkan':'Simpan Struk Ini<br>Sebagai Bukti Transaksi Yang Sah'}</p><p class="footer"><b>*** Terima Kasih ***</b></p></div>
+
+
+
+
+
+
+<style id="ama-mart-hide-audit-launchers-fix124">
+/* Hanya sembunyikan tombol/panel audit mengambang; dashboard dan navigasi utama tidak disentuh. */
+#ama21043Button,#ama21043Panel,#ama21044Button,#ama21044Panel,#ama21045Button,#ama21045Panel,#ama21046Button,#ama21046Panel,#ama21047Button,#ama21047Panel,#ama211Button,#ama211Panel,#amaStage2101Button,#amaStage2101Panel,#amaStage21042Button,#amaStage21042Panel,#amaStage22Button,#amaStage22Panel,#amaStage23Button,#amaStage23Panel,#amaStage24Button,#amaStage24Panel,#amaStage25InspectButton,#amaStage25InspectPanel,#amaStage26AuditButton,#amaStage26AuditPanel,#amaStage28Button,#amaStage28Panel,#amaStage29Button,#amaStage29Panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+</body></html>`
+}
+function printReceipt(t,autoPrint=false){
+ if(!t)return;
+ let receipt=receiptHTML(t);
+ if(autoPrint){
+  /* Cetak langsung dari iframe tersembunyi: tidak membuka jendela about:blank. */
+  const old=document.getElementById('amaReceiptPrintFrame');
+  if(old)old.remove();
+  const frame=document.createElement('iframe');
+  frame.id='amaReceiptPrintFrame';
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+  document.body.appendChild(frame);
+  const cleanup=()=>{setTimeout(()=>{if(frame.parentNode)frame.remove()},250)};
+  frame.onload=()=>{
+   try{
+    frame.contentWindow.addEventListener('afterprint',cleanup,{once:true});
+    setTimeout(()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(err){cleanup();alert('Tidak dapat memulai cetak struk: '+(err.message||err))}},500);
+   }catch(err){cleanup();alert('Tidak dapat menyiapkan cetak struk: '+(err.message||err))}
+  };
+  frame.srcdoc=receipt;
+  return;
+ }
+ /* Mode pratinjau tetap tersedia untuk fungsi pratinjau manual. */
+ let w=window.open('', '_blank','width=520,height=760');
+ if(!w){alert('Jendela pratinjau diblokir browser. Izinkan pop-up untuk melihat pratinjau struk.');return}
+ let toolbar=`<div class="preview-toolbar" style="font:14px Arial,sans-serif;text-align:center;padding:12px;background:#eef4f1;position:sticky;top:0;z-index:9"><button onclick="window.print()" style="padding:9px 18px;background:#219b70;color:white;border:0;border-radius:6px;cursor:pointer">Cetak struk</button> <button onclick="window.close()" style="padding:9px 18px;border:0;border-radius:6px;cursor:pointer">Tutup</button><div style="font-size:11px;margin-top:6px">Pratinjau struk · Kertas thermal 58 mm</div></div>`;
+ w.document.open();w.document.write(receipt.replace('<body>','<body>'+toolbar));w.document.close();
+}
+function previewLatestReceipt(){let t=db.tx[db.tx.length-1];if(!t){alert('Belum ada transaksi untuk dipratinjau.');return}printReceipt(t,false)}
+function amaCloudOwner(){
+ const c=window.amaMartCloud;
+ if(!c?.ready||!c.client||c.profile?.role!=='owner'||!c.profile?.shop_id)throw new Error('Login Owner aktif ke Supabase Digital diperlukan.');
+ return c;
+}
+function amaDownloadJson(payload,filename){
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function backup(){
+ let btn=null;
+ try{
+  const c=amaCloudOwner();
+  const result=await c.client.rpc('owner_create_cloud_backup');
+  if(result.error)throw result.error;
+  const data=result.data;
+  if(!data||data.success!==true||!data.backup_id||!data.payload||data.payload.format!=='AMA_MART_DIGITAL_CLOUD_BACKUP'||data.payload.format_version!==1||data.payload.shop_id!==c.profile.shop_id||!data.payload.tables)throw new Error('Respons backup Supabase tidak lengkap atau identitas tokonya tidak cocok.');
+  amaDownloadJson(data.payload,'AMA_MART_Digital_CLOUD_BACKUP_'+new Date().toISOString().slice(0,10)+'.json');
+  window.amaMartLastBackupId=data.backup_id;
+  alert('Backup Cloud berhasil dibuat dan diunduh. ID backup: '+data.backup_id+'\\nSimpan file ini di tempat aman. Reset hanya boleh dilakukan setelah file berhasil diunduh dan diperiksa.');
+ }catch(e){alert('Backup Cloud gagal. Tidak ada data yang dihapus atau diubah.\\n\\n'+(e.message||e))}
+}
+async function restoreDatabase(inp){
+ const file=inp.files&&inp.files[0];if(!file)return;
+ try{
+  const c=amaCloudOwner();
+  if(file.size>25*1024*1024)throw new Error('File backup terlalu besar (maksimal 25 MB).');
+  const parsed=JSON.parse(await file.text());
+  const required=['app_settings','bank_accounts','cash_closings','customers','digital_transactions','internal_transactions','recipients','shop_financial_balances','tariffs'];
+  if(!parsed||typeof parsed!=='object'||parsed.format!=='AMA_MART_DIGITAL_CLOUD_BACKUP'||parsed.format_version!==1||parsed.shop_id!==c.profile.shop_id||!parsed.tables||required.some(k=>!Array.isArray(parsed.tables[k])))throw new Error('File bukan backup cloud AMA MART yang lengkap, versinya tidak didukung, atau berasal dari toko lain.');
+  const counts=parsed.counts||{};
+  for(const k of required)if(Number.isFinite(Number(counts[k]))&&Number(counts[k])!==parsed.tables[k].length)throw new Error('Jumlah data pada tabel '+k+' tidak cocok dengan metadata backup.');
+  if(!confirm('Pulihkan data cloud AMA MART dari file ini? Data operasional dan master saat ini akan diganti dengan isi backup. Akun, profil, identitas toko, dan audit log tidak ditimpa. Supabase akan membuat safety backup otomatis sebelum pemulihan.'))return;
+  const {data,error}=await c.client.rpc('owner_restore_cloud_backup',{p_payload:parsed});
+  if(error)throw error;
+  if(!data||data.success!==true||!data.safety_backup_id)throw new Error('Supabase tidak mengembalikan konfirmasi pemulihan dan safety backup yang valid.');
+  await window.amaMartRefreshDigital();
+  if(window.amaMartCloudSyncUI)await window.amaMartCloudSyncUI();
+  alert('Restore Cloud berhasil. Safety backup otomatis: '+data.safety_backup_id);
+ }catch(e){alert('Restore Cloud gagal. Transaksi lama tetap dipertahankan jika proses server gagal.\\n\\n'+(e.message||e))}
+ finally{inp.value=''}
+}
+async function resetAll(){
+ try{
+  const c=amaCloudOwner();
+  if(!confirm('RESET DATA CLOUD AMA MART? Transaksi digital dan internal akan dihapus. Saldo rekening bank, kas, dan keuntungan akan menjadi Rp0. Data master, akun, audit log, serta riwayat tutup kas tetap dipertahankan.'))return;
+  const {data:backupResult,error:backupError}=await c.client.rpc('owner_create_cloud_backup');
+  if(backupError)throw backupError;
+  if(!backupResult||backupResult.success!==true||!backupResult.backup_id||!backupResult.payload||backupResult.payload.shop_id!==c.profile.shop_id)throw new Error('Backup pengaman gagal dibuat. Reset dibatalkan.');
+  amaDownloadJson(backupResult.payload,'AMA_MART_Digital_PRE_RESET_BACKUP_'+new Date().toISOString().slice(0,10)+'.json');
+  const verified=confirm('Backup pengaman sudah dibuat dan file unduhan telah diminta oleh browser. Pastikan file sudah selesai diunduh dan dapat dibuka.\\n\\nLanjutkan RESET CLOUD sekarang?');
+  if(!verified)return;
+  const {data,error}=await c.client.rpc('owner_reset_cloud_data',{p_backup_id:backupResult.backup_id});
+  if(error)throw error;
+  if(!data||data.success!==true)throw new Error('Supabase tidak mengonfirmasi reset berhasil.');
+  await window.amaMartRefreshDigital();
+  if(window.amaMartCloudSyncUI)await window.amaMartCloudSyncUI();
+  alert('Reset Cloud berhasil. Saldo bank, kas, dan keuntungan menjadi Rp0. Data master dan riwayat tutup kas tetap ada. Backup pengaman: '+backupResult.backup_id);
+ }catch(e){alert('Reset Cloud gagal atau dibatalkan. Periksa status database sebelum mencoba kembali.\\n\\n'+(e.message||e))}
+}
+renderSidebarLogo();go('dashboard');
+</script><script>
+(async function amaMartCloudPhase1(){
+ const URL='https://tgluoaharslzyvnipzdr.supabase.co';
+ const KEY='sb_publishable_f5rwibzsON-319o76usurg_zHjNx3Ca';
+ const $=id=>document.getElementById(id), status=$('cloudP1Status'), summary=$('cloudP1Summary');
+ const say=(m,bad=false)=>{status.textContent=m;status.style.color=bad?'#a63b3b':'#176b46'};
+ function loadScript(src){return new Promise((resolve,reject)=>{const x=document.createElement('script');x.src=src;x.onload=resolve;x.onerror=()=>reject(Error('Pustaka Supabase gagal dimuat'));document.head.appendChild(x)})}
+ try{if(!window.supabase?.createClient){try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2')}catch(_){await loadScript('https://unpkg.com/@supabase/supabase-js@2')}}
+ const client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ window.amaMartCloud={client,profile:null,shop:null,ready:false};
+ async function read(session){if(!session){window.amaMartCloud.profile=null;window.amaMartCloud.shop=null;window.amaMartCloud.ready=false;$('cloudP1Role').textContent='Belum login';$('cloudP1Logout').style.display='none';say('Terhubung ke Supabase Digital. Silakan login Owner.');summary.textContent='Belum ada sesi Owner aktif.';return}
+ say('Memverifikasi profil Owner…');const {data:profile,error}=await client.from('profiles').select('user_id,shop_id,full_name,role,is_active').eq('user_id',session.user.id).maybeSingle();if(error)throw error;if(!profile||!profile.is_active||profile.role!=='owner')throw Error('Profil Owner aktif tidak ditemukan atau role bukan owner.');
+ const {data:shop,error:se}=await client.from('shops').select('id,name').eq('id',profile.shop_id).maybeSingle();if(se)throw se;if(!shop)throw Error('Data toko untuk profil Owner tidak ditemukan.');
+ say('Mengambil data cloud (hanya baca)…');const names=['bank_accounts','shop_financial_balances','customers','recipients','tariffs','digital_transactions','internal_transactions','bank_account_mutations'];const queries=await Promise.all([
+ client.from('bank_accounts').select('id,name,balance,is_active,extra').eq('shop_id',profile.shop_id).order('name'),
+ client.from('shop_financial_balances').select('cash_balance,profit_balance').eq('shop_id',profile.shop_id).maybeSingle(),
+ ...names.slice(2).map(t=>client.from(t).select('*').eq('shop_id',profile.shop_id).order('created_at',{ascending:false}))
+ ]);const failed=queries.map((r,i)=>r.error?names[i]+': '+r.error.message:null).filter(Boolean);if(failed.length)throw Error(failed.join(' | '));
+ window.amaMartCloud={client,profile,shop,ready:true,readOnlyData:{banks:queries[0].data||[],financial:queries[1].data,customers:queries[2].data||[],recipients:queries[3].data||[],tariffs:queries[4].data||[],digitalTransactions:queries[5].data||[],internalTransactions:queries[6].data||[],bankMutations:queries[7].data||[]}};
+ const d=window.amaMartCloud.readOnlyData,fmt=n=>'Rp '+Number(n||0).toLocaleString('id-ID');$('cloudP1Role').textContent='Owner aktif';$('cloudP1Logout').style.display='inline-block';$('cloudP1Password').value='';summary.textContent=shop.name+' · '+d.banks.length+' rekening ('+fmt(d.banks.reduce((a,x)=>a+Number(x.balance||0),0))+') · pelanggan '+d.customers.length+' · penerima '+d.recipients.length+' · tarif '+d.tariffs.length+' · transaksi digital '+d.digitalTransactions.length+' · transaksi internal '+d.internalTransactions.length+(d.financial?' · kas '+fmt(d.financial.cash_balance)+' · keuntungan '+fmt(d.financial.profit_balance):' · saldo kas belum tersedia');say('Login berhasil. Profil, toko, dan data cloud berhasil dimuat.');
+ if(window.amaMartCloudSyncUI)await window.amaMartCloudSyncUI();
+ }
+ $('cloudP1Login').addEventListener('click',async()=>{const email=$('cloudP1Email').value.trim(),password=$('cloudP1Password').value;if(!email||!password){say('Isi email dan password Owner.',true);return}$('cloudP1Login').disabled=true;try{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await read(data.session)}catch(e){say('Login/pemuatan gagal: '+e.message,true);summary.textContent='Data lokal tidak disentuh.'}finally{$('cloudP1Login').disabled=false}});
+ $('cloudP1Logout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){say('Gagal keluar: '+error.message,true);return}await read(null)});
+ const {data:{session}}=await client.auth.getSession();await read(session);
+ }catch(e){say('Koneksi gagal: '+e.message,true);summary.textContent='Periksa internet lalu muat ulang. Tidak ada perubahan pada data lokal.';console.error('AMA MART cloud tahap 1',e)}
+})();
+</script>
+<script>
+// Tahap 2: transaksi digital server-first. Tidak ada fallback mutasi saldo lokal.
+// Ambil seluruh baris penerima secara bertahap agar tidak terpotong batas 1.000 baris Supabase.
+async function amaMartFetchAllRecipients(client,shopId){
+ const pageSize=1000;let offset=0,all=[];
+ while(true){
+  const {data,error}=await client.from('recipients').select('*').eq('shop_id',shopId).order('id',{ascending:true}).range(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=data||[];all.push(...page);
+  if(page.length<pageSize)break;
+  offset+=page.length;
+ }
+ return all;
+}
+// Ambil seluruh riwayat dengan pagination; jangan terkena batas default 1.000 baris Supabase.
+async function amaMartFetchAllDigitalTransactions(client,shopId){
+ const pageSize=1000;let offset=0,all=[];
+ while(true){
+  const {data,error}=await client.from('digital_transactions').select('*').eq('shop_id',shopId).order('created_at',{ascending:true}).order('id',{ascending:true}).range(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=data||[];all.push(...page);
+  if(page.length<pageSize)break;
+  offset+=page.length;
+ }
+ return {data:all,error:null};
+}
+async function amaMartFetchAllInternalTransactions(client,shopId){
+ const pageSize=1000;let offset=0,all=[];
+ while(true){
+  const {data,error}=await client.from('internal_transactions').select('*').eq('shop_id',shopId).order('transaction_date',{ascending:true}).order('id',{ascending:true}).range(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=data||[];all.push(...page);
+  if(page.length<pageSize)break;
+  offset+=page.length;
+ }
+ return {data:all,error:null};
+}
+async function amaMartRefreshDigital(){
+ const cloud=window.amaMartCloud;if(!cloud?.ready||!cloud.client||!cloud.profile?.shop_id)throw new Error('Sesi Owner Supabase tidak aktif.');
+ const c=cloud.client,shopId=cloud.profile.shop_id;
+ const [banks,financial,customers,recipients,tariffs,txs,internalTxs,appSettings,closings,bankMutations]=await Promise.all([
+  c.from('bank_accounts').select('id,name,balance,is_active,extra').eq('shop_id',shopId).order('name'),
+  c.from('shop_financial_balances').select('cash_balance,profit_balance').eq('shop_id',shopId).maybeSingle(),
+  c.from('customers').select('*').eq('shop_id',shopId),
+  amaMartFetchAllRecipients(c,shopId),
+  c.from('tariffs').select('*').eq('shop_id',shopId).eq('is_active',true),
+  amaMartFetchAllDigitalTransactions(c,shopId),
+  amaMartFetchAllInternalTransactions(c,shopId),
+  c.from('app_settings').select('settings').eq('shop_id',shopId).maybeSingle(),
+  c.from('cash_closings').select('closing_date,payload,notes,created_at').eq('shop_id',shopId).order('closing_date'),
+  c.from('bank_account_mutations').select('*').eq('shop_id',shopId).order('created_at',{ascending:false})
+ ]);
+ for(const r of [banks,financial,customers,tariffs,txs,internalTxs,appSettings,closings,bankMutations])if(r.error)throw r.error;
+ const rows=(txs.data||[]).filter(r=>r.status==='posted').map(r=>({...((r.payload&&typeof r.payload==='object')?r.payload:{}),ref:r.payload?.ref||('CLOUD-'+String(r.id).slice(0,8)),date:r.transaction_date,type:r.service_type,amount:Number(r.amount||0),outer:Number(r.admin_luar||0),inner:Number(r.admin_dalam||0),net:Number(r.net_profit||0),customer:r.customer_name||r.payload?.customer||'',status:'BERHASIL',processingStatus:r.payload?.processingStatus||'PROCESSING',cloudId:r.id}));
+ db.banks=(banks.data||[]).filter(x=>x.is_active!==false).map(x=>({id:x.id,name:x.name,accountHolder:String(x.extra?.account_holder||''),balance:Number(x.balance||0)}));
+ db.bankMutations=(bankMutations.data||[]).map(x=>({...x,amount:Number(x.amount||0),balance_before:Number(x.balance_before||0),balance_after:Number(x.balance_after||0)}));
+ db.cash=Number(financial.data?.cash_balance||0);db.profit=Number(financial.data?.profit_balance||0);
+ db.customers=(customers.data||[]).map(x=>({id:x.id,name:x.name,phone:x.phone||'',joined:String(x.created_at||'').slice(0,10)}));
+ db.recipients=(recipients||[]).map(x=>({id:x.id,bank:x.bank_name||'',account:x.account_number||'',name:x.name||''}));
+ db.tariffs=(tariffs.data||[]).map(x=>({id:x.id,type:x.service_type,min:Number(x.min_amount||0),max:Number(x.max_amount||0),fee:Number(x.admin_fee||0)}));
+ if(appSettings.data?.settings&&typeof appSettings.data.settings==='object'){db.settings={location:'',logo:'',logoSize:'medium',dashboardLogo:'',...appSettings.data.settings};save();renderSidebarLogo()}
+ db.tx=rows;
+ db.closed=(closings.data||[]).map(x=>x.closing_date);
+ db.cashClosingRecords=(closings.data||[]).map(x=>({date:x.closing_date,payload:x.payload||{},notes:x.notes||'',createdAt:x.created_at||''}));
+ db.internalTx=(internalTxs.data||[]).map(r=>{const p=r.payload&&typeof r.payload==='object'?r.payload:{};const from=p.from||'',to=p.to||'',owner=p.owner||'',note=p.note||'',cashKey='__CASH_OPERATIONAL__',fromLabel=from===cashKey?'Uang Tunai Operasional':from,toLabel=to===cashKey?'Uang Tunai Operasional':to;const detail=p.detail|| (r.transaction_type==='Pindah Saldo'?`${fromLabel} → ${toLabel}${note?' · '+note:''}`:r.transaction_type==='Tambah Saldo Tunai'?`Sumber: ${owner}${note?' · '+note:''}`:`Dikembalikan kepada: ${owner}${note?' · '+note:''}`);return {...p,ref:p.ref||('INT-'+String(r.id).slice(0,8)),date:r.transaction_date,type:r.transaction_type,amount:Number(r.amount||0),detail,from,to,owner,note,cloudId:r.id}});
+ const nums=rows.map(x=>{const m=String(x.ref||'').match(/^AMA-(\d+)$/);return m?Number(m[1]):0});db.next=Math.max(1,...nums,0)+1;
+ // FULL ONLINE: tidak ada transaksi lokal/antrean offline yang digabungkan ke data resmi.
+ window.amaMartCloud.lastRefreshAt=new Date().toISOString();
+ await save();
+ // FULL ONLINE: sinkronisasi antrean offline dinonaktifkan. Semua transaksi dikirim langsung ke RPC Supabase.
+}
+</script>
+<script>
+// Tahap 4: sinkronisasi UI, saldo, riwayat, laporan, dan struk dari sumber cloud.
+// Script ini tidak menulis atau mengubah data di server.
+window.amaMartCloudSyncUI=async function(){
+ const cloud=window.amaMartCloud;
+ if(!cloud?.ready||!cloud.client)return false;
+ if(typeof window.amaMartRefreshDigital!=='function')throw new Error('Modul pemuatan data cloud belum tersedia.');
+ await window.amaMartRefreshDigital();
+ const active=document.querySelector('.nav button.active')?.dataset.p||'dashboard';
+ if(typeof window.go==='function')window.go(active);
+ const status=document.querySelector('#cloudP1Status');
+ if(status)status.textContent='Data cloud tersinkronisasi · '+new Date().toLocaleTimeString('id-ID');
+ return true;
+};
+// Menangani sesi yang sudah aktif saat halaman dibuka sebelum tombol login ditekan.
+if(window.amaMartCloud?.ready){
+ window.amaMartCloudSyncUI().catch(e=>{
+  console.error('AMA MART sinkronisasi Tahap 4:',e);
+  const summary=document.querySelector('#cloudP1Summary');
+  if(summary)summary.textContent='Login aktif, tetapi sinkronisasi data utama gagal: '+(e?.message||e);
+ });
+}
+
+// Format nominal Rupiah with Indonesian thousands separators while keeping numeric parsing safe.
+function parseAmountValue(value){
+  const digits=String(value??'').replace(/[^\d]/g,'');
+  return digits ? Number(digits) : 0;
+}
+function formatAmountDigits(value){
+  const digits=String(value??'').replace(/[^\d]/g,'');
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+document.addEventListener('input',function(event){
+  const el=event.target;
+  if(!el || !el.matches('input#amount,input#outer,input#inner,input#intAmount,input#tarMin,input#tarMax,input#tarFee,input#bvalue')) return;
+  const before=el.value, start=el.selectionStart ?? before.length;
+  const digitsBefore=before.slice(0,start).replace(/[^\d]/g,'').length;
+  el.value=formatAmountDigits(before);
+  let pos=0,count=0;
+  while(pos<el.value.length && count<digitsBefore){if(/\d/.test(el.value[pos]))count++;pos++;}
+  try{el.setSelectionRange(pos,pos)}catch(_){}
+},true);
+
+</script>
+<div id="txDetailModal" class="modal-backdrop" style="display:none"><section class="tx-modal" style="max-width:720px"><div class="modal-head"><div><h2 id="txDetailTitle">Detail Transaksi</h2><div class="muted">Periksa data transaksi pelanggan sebelum menandai selesai.</div></div><button type="button" class="modal-close" onclick="closeTxDetail()">✕ Tutup</button></div><div id="txDetailFields" class="tx-detail-grid"></div><div style="margin-top:15px"><label class="tx-process-check"><input type="checkbox" id="txProcessedCheck"> Berhasil Diproses</label></div><div class="actions"><button id="txProcessSave" onclick="confirmTxProcessed()">Simpan Status Berhasil</button><button type="button" class="secondary" onclick="closeTxDetail()">Batal</button></div></section></div>
+<script id="ama-mart-full-online-storage-guard">
+/* FULL ONLINE BUILD 003: Supabase is authoritative; browser operational storage and offline queue are disabled. */
+(function(){
+ const memoryKeys=new Map();
+ window.amaMartLocalDB={
+  getOrCreateOperationKey:async(scope,fingerprint)=>{const k=scope+'|'+fingerprint;if(!memoryKeys.has(k))memoryKeys.set(k,(crypto&&crypto.randomUUID)?crypto.randomUUID():'online-'+Date.now()+'-'+Math.random().toString(36).slice(2));return memoryKeys.get(k)},
+  clearOperationKey:async(scope,fingerprint)=>memoryKeys.delete(scope+'|'+fingerprint),
+  saveAppState:async()=>true, readAppState:async()=>null,
+  listSyncQueue:async()=>[], all:async()=>[],
+  saveLocalTransactionWithQueue:async()=>{throw new Error('Mode Full Online tidak menyimpan transaksi offline.')},
+  enqueueSyncItem:async()=>{throw new Error('Antrean offline dinonaktifkan pada Full Online.')},
+  status:async()=>({mode:'FULL_ONLINE',indexedDBOperationalStorage:false,offlineQueue:false})
+ };
+ window.amaMartIndexedDBReady=Promise.resolve({mode:'FULL_ONLINE',indexedDBOperationalStorage:false});
+ window.amaMartIndexedDBStatus={ok:true,mode:'FULL_ONLINE',primaryStorage:'Supabase',offlineQueue:false};
+})();
+</script>
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+\n<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+
+<!-- Full Online Build 003: legacy Hybrid test/audit module intentionally excluded. -->
+
+<style id="ama-mart-hide-audit-launchers-fix124">
+/* Hanya sembunyikan tombol/panel audit mengambang; dashboard dan navigasi utama tidak disentuh. */
+#ama21043Button,#ama21043Panel,#ama21044Button,#ama21044Panel,#ama21045Button,#ama21045Panel,#ama21046Button,#ama21046Panel,#ama21047Button,#ama21047Panel,#ama211Button,#ama211Panel,#amaStage2101Button,#amaStage2101Panel,#amaStage21042Button,#amaStage21042Panel,#amaStage22Button,#amaStage22Panel,#amaStage23Button,#amaStage23Panel,#amaStage24Button,#amaStage24Panel,#amaStage25InspectButton,#amaStage25InspectPanel,#amaStage26AuditButton,#amaStage26AuditPanel,#amaStage28Button,#amaStage28Panel,#amaStage29Button,#amaStage29Panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+</body></html>
